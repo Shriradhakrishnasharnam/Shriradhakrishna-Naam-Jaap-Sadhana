@@ -10,7 +10,7 @@ A lightweight, **100% offline-capable, ad-free Progressive Web App (PWA)** for d
 ## ✨ Key Features
 
 ### 📿 Three Sacred Mantras
-- **ॐ नमो भगवते वासुदेवाय** *(Om Namo Bhagavate Vasudevaya)*
+- **द्वादशाक्षर महामंत्र** *(Dvādaśākṣara Mahamantra)*
 - **श्री राधा कृष्णः शरणम्** *(Shri Radha Krishnah Sharnam)*
 - **राधे कृष्ण महामंत्र** *(Radhe Krishna Radhe Krishna Krishna Krishna Radhe Radhe / Radhe Shyam Radhe Shyam Shyam Shyam Radhe Radhe)*
 - Tracks individual daily counts, 108-bead mala completions, lifetime totals, and daily streaks locally in your browser (`localStorage`).
