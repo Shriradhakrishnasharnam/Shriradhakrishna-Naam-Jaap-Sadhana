@@ -1,0 +1,3248 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#120B07" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="श्रीराधाकृष्ण: शरणम्" />
+  <title>श्रीराधाकृष्ण: शरणम् — Naam Jaap &amp; Digital Sadhana</title>
+
+  <!-- Dynamic Offline PWA Icons & Standalone Manifest -->
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="" />
+  <link id="dynamic-manifest" rel="manifest" href="" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & TYPOGRAPHY (100% OFFLINE — ZERO EXTERNAL CDNS)
+    ========================================================================= */
+    :root {
+      --bg-obsidian: #120B07;
+      --bg-maroon: #3B1212;
+      --bg-card: rgba(34, 17, 12, 0.84);
+      --bg-card-solid: #22110C;
+      --saffron: #D96B27;
+      --saffron-soft: rgba(217, 107, 39, 0.25);
+      --gold-bright: #F7DBA0;
+      --gold: #E5B96B;
+      --gold-deep: #B08030;
+      --parchment: #FDF7EC;
+      --parchment-warm: #F4E6CC;
+      --text-main: #FDF7EC;
+      --text-muted: rgba(247, 219, 160, 0.76);
+      --text-dim: rgba(229, 185, 107, 0.5);
+      --border-gold: rgba(229, 185, 107, 0.3);
+      --border-gold-strong: rgba(247, 219, 160, 0.65);
+      --emerald: #22C55E;
+      --crimson: #EF4444;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --font-dev: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', serif;
+      --font-en: 'Times New Roman', Times, Georgia, serif;
+      --font-active: var(--font-dev);
+    }
+
+    /* English Mode: Exclusive Times New Roman Editorial Typography */
+    html[lang="en"],
+    html[lang="en"] body,
+    html[lang="en"] button,
+    html[lang="en"] input,
+    html[lang="en"] textarea,
+    html[lang="en"] select,
+    .en-serif {
+      font-family: 'Times New Roman', Times, Georgia, serif !important;
+    }
+
+    html[lang="en"] body {
+      letter-spacing: 0.018em;
+      line-height: 1.48;
+    }
+
+    html[lang="en"] .brand-title {
+      letter-spacing: 0.03em;
+      font-weight: 700;
+    }
+
+    html[lang="en"] .nav-item span:last-child,
+    html[lang="en"] .subtab-btn,
+    html[lang="en"] .small-caps-en {
+      font-variant: small-caps;
+      letter-spacing: 0.06em;
+    }
+
+    html[lang="en"] .editorial-italic {
+      font-style: italic;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      background-color: #090503;
+      color: var(--text-main);
+      font-family: var(--font-active);
+      line-height: 1.42;
+      overscroll-behavior: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+      outline: none;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* =========================================================================
+       2. APP SHELL (RESPONSIVE MOBILE + 12" TABLET) & WATERMARK
+    ========================================================================= */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background:
+        radial-gradient(circle at 50% 4%, rgba(217, 107, 39, 0.16) 0%, rgba(59, 18, 18, 0.34) 36%, var(--bg-obsidian) 76%),
+        linear-gradient(180deg, #1E0D0A 0%, var(--bg-obsidian) 100%);
+      box-shadow: 0 0 90px rgba(0, 0, 0, 0.92);
+      border-left: 1px solid rgba(229, 185, 107, 0.14);
+      border-right: 1px solid rgba(229, 185, 107, 0.14);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 86px;
+      overflow-x: hidden;
+    }
+
+    .lotus-bg {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 400px;
+      height: 400px;
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* =========================================================================
+       3. TOP HEADER BAR (BRAND, WAKE LOCK PILL, 3-LANG SWITCHER)
+    ========================================================================= */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(18, 11, 7, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-medallion {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: radial-gradient(circle at 35% 30%, #4A1814, #1B0B07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: var(--gold-bright);
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 0 12px rgba(229, 185, 107, 0.32);
+    }
+    .brand-medallion img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    /* Screen Wake Lock Status Pill */
+    .wake-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 10px;
+      font-weight: 700;
+      border: 1px solid var(--border-gold);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-dim);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .wake-pill.awake {
+      background: rgba(229, 185, 107, 0.18);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      box-shadow: 0 0 10px rgba(229, 185, 107, 0.25);
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-pill);
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: var(--radius-pill);
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+      color: #1A0B05;
+    }
+
+    /* =========================================================================
+       4. SHARED COMPONENTS
+    ========================================================================= */
+    .tab-page {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      padding: 12px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hidden { display: none !important; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(247, 219, 160, 0.09);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 52%, var(--saffron) 100%);
+      color: #1A0B05;
+      font-weight: 700;
+      border-radius: var(--radius-pill);
+      padding: 9px 16px;
+      font-size: 12.5px;
+      box-shadow: 0 4px 14px rgba(217, 107, 39, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .btn-gold:active { transform: scale(0.96); }
+
+    .btn-outline {
+      background: rgba(229, 185, 107, 0.09);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      font-weight: 600;
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      font-size: 11.5px;
+      transition: all 0.15s ease;
+    }
+    .btn-outline:active { transform: scale(0.95); }
+    .btn-outline.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #1A0B05;
+      border-color: transparent;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(34, 17, 12, 0.9);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+
+    .scroll-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .scroll-row::-webkit-scrollbar { display: none; }
+
+    .form-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+    .form-input:focus { border-color: var(--gold-bright); }
+
+    input[type="range"].gold-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(229, 185, 107, 0.24);
+    }
+    input[type="range"].gold-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      border: 2px solid #FFFDF7;
+      box-shadow: 0 0 10px rgba(229, 185, 107, 0.7);
+      cursor: pointer;
+    }
+
+    .switch {
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--border-gold);
+      position: relative;
+      transition: background 0.25s ease;
+      flex-shrink: 0;
+    }
+    .switch.on { background: linear-gradient(90deg, var(--saffron), var(--gold)); }
+    .switch-knob {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #FFFDF7;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.22s ease;
+    }
+    .switch.on .switch-knob { transform: translateX(20px); }
+
+    /* =========================================================================
+       5. CONSTANT ORNATE CALLIGRAPHIC BANNER ("श्रीराधाकृष्ण: शरणम्")
+    ========================================================================= */
+    @keyframes auraPulse {
+      0%, 100% { opacity: 0.65; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+
+    .sacred-banner-card {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .sacred-stage {
+      position: relative;
+      min-height: 158px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(217, 107, 39, 0.26) 0%, rgba(59, 18, 18, 0.88) 54%, #1A0B07 100%);
+      padding: 14px;
+    }
+
+    .sacred-aura {
+      position: absolute;
+      width: 240px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(247, 219, 160, 0.22) 0%, rgba(217, 107, 39, 0.08) 55%, transparent 75%);
+      animation: auraPulse 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .sacred-frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      min-height: 128px;
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: inset 0 0 0 3px rgba(18, 11, 7, 0.72), inset 0 0 0 4px rgba(229, 185, 107, 0.42);
+      background: rgba(18, 11, 7, 0.26);
+    }
+
+    .corner-orn {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      color: var(--gold);
+      font-size: 12px;
+      line-height: 18px;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .corner-tl { top: 5px; left: 6px; }
+    .corner-tr { top: 5px; right: 6px; }
+    .corner-bl { bottom: 5px; left: 6px; }
+    .corner-br { bottom: 5px; right: 6px; }
+
+    .sacred-shri-hari {
+      font-family: var(--font-dev) !important;
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      margin-bottom: 4px;
+      opacity: 0.92;
+    }
+
+    .sacred-constant-name {
+      font-family: var(--font-dev) !important;
+      font-size: clamp(23px, 6vw, 31px);
+      font-weight: 800;
+      background: linear-gradient(180deg, #FFF6D6 0%, #F2C974 55%, #D98A2B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(229, 185, 107, 0.45));
+      line-height: 1.3;
+    }
+
+    .sacred-divider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 5px;
+      color: rgba(247, 219, 160, 0.65);
+      font-size: 11px;
+    }
+    .sacred-divider::before,
+    .sacred-divider::after {
+      content: "";
+      width: 38px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .custom-banner-img {
+      width: 100%;
+      height: 176px;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+      transition: transform 0.08s linear;
+    }
+
+    .custom-banner-wrap {
+      position: relative;
+      width: 100%;
+      height: 176px;
+      overflow: hidden;
+      background: #120B07;
+    }
+
+    .custom-banner-wrap.adjusting {
+      cursor: grab;
+      touch-action: none;
+      outline: 2px dashed var(--gold-bright);
+      outline-offset: -3px;
+    }
+
+    .custom-banner-wrap.adjusting:active {
+      cursor: grabbing;
+    }
+
+    .adjust-drag-hint {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(18, 11, 7, 0.82);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 5;
+    }
+
+    .img-adjust-panel {
+      background: rgba(24, 13, 9, 0.94);
+      border-top: 1px solid var(--border-gold);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .img-adjust-row {
+      display: grid;
+      grid-template-columns: 78px 1fr 38px;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .banner-tools {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 6;
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .banner-chip {
+      background: rgba(18, 11, 7, 0.82);
+      border: 1px solid rgba(247, 219, 160, 0.48);
+      color: var(--gold-bright);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: var(--radius-pill);
+      backdrop-filter: blur(6px);
+    }
+
+    .banner-chip.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #1A0B05;
+      border-color: transparent;
+    }
+
+    .banner-tools {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 6;
+      display: flex;
+      gap: 5px;
+    }
+
+    .banner-chip {
+      background: rgba(18, 11, 7, 0.78);
+      border: 1px solid rgba(247, 219, 160, 0.48);
+      color: var(--gold-bright);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: var(--radius-pill);
+      backdrop-filter: blur(6px);
+    }
+
+    .mantra-strip {
+      padding: 8px 12px;
+      text-align: center;
+      background: linear-gradient(90deg, #1A0C08, #2B130E, #1A0C08);
+      border-top: 1px solid var(--border-gold);
+    }
+    .mantra-strip-main {
+      font-family: var(--font-dev) !important;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+    .mantra-strip-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* =========================================================================
+       6. TAB 1: COUNTER ZONE (6 STYLES) & SANKALP BAR
+    ========================================================================= */
+    .counter-zone {
+      position: relative;
+      min-height: 290px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      user-select: none;
+      -webkit-user-select: none;
+      transition: box-shadow 0.3s ease, border-color 0.2s ease;
+    }
+    .counter-zone.mala-celebrate {
+      box-shadow: 0 0 42px rgba(247, 219, 160, 0.65), inset 0 0 26px rgba(217, 107, 39, 0.35);
+      border-color: var(--gold-bright);
+    }
+
+    .counter-toolbar {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 6;
+      pointer-events: none;
+    }
+    .counter-toolbar button { pointer-events: auto; }
+
+    @keyframes rippleOut {
+      0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.8; }
+      100% { transform: translate(-50%, -50%) scale(2.4); opacity: 0; }
+    }
+    .tap-ripple {
+      position: absolute;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-bright);
+      background: radial-gradient(circle, rgba(247, 219, 160, 0.25), transparent 70%);
+      pointer-events: none;
+      animation: rippleOut 0.58s ease-out forwards;
+      z-index: 4;
+    }
+    @keyframes floatUp {
+      0% { transform: translate(-50%, 0) scale(0.85); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translate(-50%, -64px) scale(1.08); opacity: 0; }
+    }
+    .float-word {
+      position: absolute;
+      pointer-events: none;
+      color: var(--gold-bright);
+      font-weight: 700;
+      font-size: 13px;
+      text-shadow: 0 0 10px rgba(217, 107, 39, 0.9);
+      white-space: nowrap;
+      animation: floatUp 0.88s ease-out forwards;
+      z-index: 5;
+    }
+
+    .rot-smooth {
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: 150px 154px;
+    }
+
+    /* Digital Tally */
+    .tally-body {
+      width: 196px;
+      border-radius: 36px;
+      background: linear-gradient(180deg, #321C14 0%, #1C0E09 60%, #120906 100%);
+      border: 2px solid rgba(229, 185, 107, 0.45);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+    }
+    .tally-lcd {
+      width: 100%;
+      background: linear-gradient(180deg, #243328, #16221A);
+      border: 2px solid #4A3524;
+      border-radius: 12px;
+      padding: 8px 12px;
+      text-align: right;
+      font-family: 'Courier New', monospace !important;
+      color: #D9F99D;
+      text-shadow: 0 0 8px rgba(190, 242, 100, 0.45);
+    }
+    .tally-thumb {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, var(--gold-bright), var(--saffron) 78%, #8F3E10);
+      border: 4px solid #3B2012;
+      box-shadow: 0 0 22px rgba(217, 107, 39, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1A0B05;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .parchment-sheet {
+      width: 100%;
+      background: linear-gradient(180deg, var(--parchment) 0%, var(--parchment-warm) 100%);
+      color: #5C1810;
+      border: 2px solid var(--gold-deep);
+      border-radius: 14px;
+      box-shadow: inset 0 0 22px rgba(176, 128, 48, 0.2), 0 8px 20px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    .sankalp-bar-bg {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .sankalp-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--saffron), var(--gold-bright));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* =========================================================================
+       7. TAB 2: NAAM BUBBLE GAME
+    ========================================================================= */
+    .bubble-arena {
+      position: relative;
+      width: 100%;
+      height: 410px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 90%, rgba(217, 107, 39, 0.24) 0%, transparent 55%),
+        radial-gradient(circle at 20% 18%, rgba(229, 185, 107, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, #090A1A 0%, #190F22 52%, #1E0F0C 100%);
+      border: 1px solid var(--border-gold);
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.65);
+    }
+    #bubble-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: manipulation;
+    }
+    .bubble-hud {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .bubble-pill {
+      background: rgba(18, 11, 7, 0.76);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-pill);
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    /* =========================================================================
+       8. TAB 3: NAAM LEKHAN STUDIO
+    ========================================================================= */
+    .subtab-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-gold);
+    }
+    .subtab-bar.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+      border-radius: var(--radius-md);
+    }
+    .subtab-btn {
+      padding: 7px 5px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .subtab-bar.cols-4 .subtab-btn { border-radius: 10px; font-size: 10.5px; }
+    .subtab-btn.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #1A0B05;
+    }
+
+    .lekhan-lines {
+      height: 242px;
+      overflow-y: auto;
+      padding: 10px 14px;
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 31px,
+        rgba(176, 128, 48, 0.22) 31px,
+        rgba(176, 128, 48, 0.22) 32px
+      );
+      line-height: 32px;
+    }
+
+    .draw-wrap {
+      position: relative;
+      width: 100%;
+      height: 240px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--parchment) 0%, var(--parchment-warm) 100%);
+      border: 2px solid var(--gold-deep);
+      touch-action: none;
+    }
+    .draw-wm {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      font-size: 24px;
+      font-weight: 800;
+      color: rgba(139, 58, 22, 0.14);
+      pointer-events: none;
+    }
+    #lekhan-canvas {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .ink-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+    }
+    .ink-dot.active {
+      border-color: #FFFDF7;
+      transform: scale(1.15);
+      box-shadow: 0 0 10px rgba(247, 219, 160, 0.7);
+    }
+
+    /* =========================================================================
+       9. TAB 4: DIGITAL SADHAK DAINANDINI
+    ========================================================================= */
+    .rule-card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(229, 185, 107, 0.2);
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .status-pill {
+      min-width: 44px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-gold);
+      background: rgba(0, 0, 0, 0.38);
+      color: var(--text-dim);
+      flex-shrink: 0;
+    }
+    .status-pill.st-full { background: rgba(34, 197, 94, 0.2); border-color: #22C55E; color: #86EFAC; }
+    .status-pill.st-part { background: rgba(229, 185, 107, 0.22); border-color: var(--gold); color: var(--gold-bright); }
+    .status-pill.st-miss { background: rgba(239, 68, 68, 0.22); border-color: #EF4444; color: #FCA5A5; }
+
+    /* =========================================================================
+       10. TAB 5: DIVYA NAAD & SETTINGS
+    ========================================================================= */
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.24); opacity: 0.45; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    .waveform-box {
+      height: 28px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      margin: 6px 0;
+    }
+    .wave-bar {
+      flex: 1;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--gold-bright), var(--saffron));
+      transform-origin: center;
+    }
+    .waveform-box.playing .wave-bar {
+      animation: wavePulse var(--dur, 1s) ease-in-out infinite;
+      animation-delay: var(--del, 0s);
+    }
+
+    .transport-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 4px 0;
+    }
+    .transport-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .transport-power {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--gold-bright), var(--gold) 55%, var(--saffron) 100%);
+      color: #1A0B05;
+      box-shadow: 0 0 24px rgba(229, 185, 107, 0.48);
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sound-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .sound-card {
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .sound-card.active { border-color: var(--gold-bright); }
+
+    /* =========================================================================
+       11. BOTTOM NAVIGATION, MODALS & TOAST
+    ========================================================================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 600px;
+      z-index: 30;
+      padding: 6px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+      background: linear-gradient(180deg, rgba(18, 11, 7, 0) 0%, rgba(18, 11, 7, 0.97) 28%);
+    }
+    .bottom-nav-inner {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3px;
+      padding: 5px;
+      border-radius: 18px;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 2px;
+      border-radius: 13px;
+      color: var(--text-dim);
+      font-size: 10px;
+      font-weight: 700;
+      gap: 2px;
+      transition: all 0.2s ease;
+    }
+    .nav-item .nav-ic { font-size: 16px; line-height: 1.1; }
+    .nav-item.active {
+      background: rgba(229, 185, 107, 0.18);
+      border: 1px solid rgba(247, 219, 160, 0.35);
+      color: var(--gold-bright);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+    }
+    @media (min-width: 520px) { .modal-backdrop { align-items: center; } }
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: 85dvh;
+      overflow-y: auto;
+      padding: 16px;
+      border-radius: 22px;
+      border-color: var(--border-gold-strong);
+    }
+
+    .style-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .style-card {
+      padding: 12px 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+    .style-card.active {
+      background: rgba(229, 185, 107, 0.18);
+      border-color: var(--gold-bright);
+    }
+
+    .toast {
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #1A0B05;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Subtle Geometric Lotus Watermark -->
+    <svg class="lotus-bg" viewBox="0 0 200 200" fill="none" stroke="#E5B96B" stroke-width="1.2">
+      <circle cx="100" cy="100" r="88" stroke-dasharray="4 4" />
+      <circle cx="100" cy="100" r="64" />
+      <path d="M100 18 C122 54, 122 146, 100 182 C78 146, 78 54, 100 18 Z" />
+      <path d="M18 100 C54 78, 146 78, 182 100 C146 122, 54 122, 18 100 Z" />
+      <path d="M42 42 C82 54, 146 118, 158 158 C118 146, 54 82, 42 42 Z" />
+      <path d="M158 42 C146 82, 82 146, 42 158 C54 118, 118 54, 158 42 Z" />
+    </svg>
+
+    <!-- Hidden File Inputs (Custom Banner Photo & JSON Backup) -->
+    <input type="file" id="photo-upload-input" accept="image/*" class="hidden" onchange="handleCustomPhotoUpload(event)" />
+    <input type="file" id="json-import-input" accept=".json,application/json" class="hidden" onchange="handleJsonImport(event)" />
+
+    <!-- ==================== TOP HEADER BAR ==================== -->
+    <header class="top-header">
+      <div class="brand-group">
+        <div class="brand-medallion" id="header-medallion">ॐ</div>
+        <div style="min-width:0;">
+          <div class="brand-title" data-i18n="appTitle">श्रीराधाकृष्ण: शरणम्</div>
+          <div class="brand-sub" id="header-streak">नित्य साधना • 1 दिन</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <!-- Screen Wake Lock Status Pill -->
+        <button id="wake-pill" class="wake-pill" onclick="toggleWakeLock()" title="Keep Screen Awake">
+          <span id="wake-pill-text">☀️ जागृत</span>
+        </button>
+
+        <!-- 3-Language Switcher -->
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button class="lang-btn" id="lang-hi" onclick="setLanguage('hi')">हिंदी</button>
+          <button class="lang-btn en-serif" id="lang-en" onclick="setLanguage('en')">English</button>
+          <button class="lang-btn" id="lang-sa" onclick="setLanguage('sa')">संस्कृतम्</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== TAB 1: JAAP MALA ==================== -->
+    <main id="page-jaap" class="tab-page">
+      <!-- Strictly 3 Sacred Mantra Pills -->
+      <div class="scroll-row" id="jaap-mantra-pills"></div>
+
+      <!-- Constant Ornate Calligraphic Banner ("श्रीराधाकृष्ण: शरणम्") OR User Uploaded Image -->
+      <section class="card sacred-banner-card">
+        <div class="banner-tools">
+          <button class="banner-chip" onclick="triggerPhotoUpload()" data-i18n="addImageBtn">📷 छवि जोड़ें</button>
+          <button class="banner-chip hidden" id="btn-adjust-img" onclick="toggleImgAdjustMode()" data-i18n="adjustImgBtn">✥ समायोजित करें</button>
+          <button class="banner-chip hidden" id="btn-restore-name" onclick="restoreDefaultBanner()" data-i18n="defaultNameBtn">✕ मूल नाम</button>
+        </div>
+
+        <div id="sacred-banner-slot"></div>
+
+        <!-- Compact Translucent Gold-Bordered Image Adjustment Panel -->
+        <div id="img-adjust-panel" class="img-adjust-panel hidden">
+          <div class="img-adjust-row">
+            <span data-i18n="adjVertical">↕ ऊपर-नीचे</span>
+            <input type="range" id="adj-pos-y" min="0" max="100" value="25" class="gold-slider" oninput="updateImgAdjustFromSliders()" />
+            <span id="adj-val-y" style="text-align:right;">25%</span>
+          </div>
+          <div class="img-adjust-row">
+            <span data-i18n="adjHorizontal">↔ बाएँ-दाएँ</span>
+            <input type="range" id="adj-pos-x" min="0" max="100" value="50" class="gold-slider" oninput="updateImgAdjustFromSliders()" />
+            <span id="adj-val-x" style="text-align:right;">50%</span>
+          </div>
+          <div class="img-adjust-row">
+            <span data-i18n="adjZoom">🔍 ज़ूम</span>
+            <input type="range" id="adj-zoom" min="100" max="250" value="100" class="gold-slider" oninput="updateImgAdjustFromSliders()" />
+            <span id="adj-val-z" style="text-align:right;">100%</span>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:2px;">
+            <button class="btn-outline" style="padding:4px 12px;font-size:11px;" onclick="resetImgAdjust()" data-i18n="reset">रीसेट</button>
+            <button class="btn-gold" style="padding:4px 14px;font-size:11px;" onclick="toggleImgAdjustMode(false)" data-i18n="doneBtn">✓ पूर्ण</button>
+          </div>
+        </div>
+
+        <div class="mantra-strip">
+          <div class="mantra-strip-main" id="active-mantra-text"></div>
+          <div class="mantra-strip-sub editorial-italic" id="active-mantra-sub"></div>
+        </div>
+      </section>
+
+      <!-- Main Interactive Counter Zone (6 Styles) -->
+      <section id="counter-zone" class="card counter-zone">
+        <div class="counter-toolbar">
+          <button class="btn-outline" style="padding:5px 10px;font-size:11px;" onclick="event.stopPropagation(); openStyleModal();">
+            ✨ <span id="active-style-badge">तुलसी माला</span>
+          </button>
+          <div style="display:flex;gap:6px;">
+            <button class="icon-btn" style="width:30px;height:30px;font-size:13px;" onclick="event.stopPropagation(); togglePref('soundClick');" id="quick-sound-btn" title="Sound">🔔</button>
+            <button class="icon-btn" style="width:30px;height:30px;font-size:13px;" onclick="event.stopPropagation(); togglePref('haptic');" id="quick-haptic-btn" title="Haptic">📳</button>
+          </div>
+        </div>
+
+        <!-- STYLE 1: Tulsi Mala (Default) -->
+        <div id="cview-tulsi" class="cview" style="width:100%;display:flex;align-items:center;justify-content:center;padding-top:26px;">
+          <svg viewBox="0 0 300 300" style="width:268px;max-width:100%;height:auto;">
+            <defs>
+              <radialGradient id="tulsiBeadGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#E5B97C" />
+                <stop offset="50%" stop-color="#A87038" />
+                <stop offset="100%" stop-color="#522F12" />
+              </radialGradient>
+              <radialGradient id="tulsiLitGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FFF4C8" />
+                <stop offset="50%" stop-color="#E5B96B" />
+                <stop offset="100%" stop-color="#B0621B" />
+              </radialGradient>
+              <radialGradient id="sumeruGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FFE6A3" />
+                <stop offset="55%" stop-color="#D96B27" />
+                <stop offset="100%" stop-color="#7A2D0C" />
+              </radialGradient>
+            </defs>
+            <circle cx="150" cy="154" r="126" fill="none" stroke="rgba(229,185,107,0.14)" stroke-width="18" />
+            <g id="tulsi-beads-group" class="rot-smooth"></g>
+            <!-- Carved Sumeru Crown & Saffron Silk Tassel -->
+            <g transform="translate(150, 26)">
+              <path d="M-4,-18 C-7,-10 -8,-4 -5,0 L5,0 C8,-4 7,-10 4,-18 Z" fill="#D96B27" opacity="0.92" />
+              <path d="M0,-22 L0,-2" stroke="#F7DBA0" stroke-width="1.2" />
+              <circle cx="0" cy="6" r="10.5" fill="url(#sumeruGrad)" stroke="#F7DBA0" stroke-width="1.8" />
+              <circle cx="0" cy="6" r="3.4" fill="#FDF7EC" opacity="0.72" />
+            </g>
+            <circle cx="150" cy="154" r="64" fill="rgba(18,11,7,0.88)" stroke="rgba(229,185,107,0.4)" stroke-width="2" />
+            <text id="tulsi-count-num" x="150" y="152" text-anchor="middle" fill="#FDF7EC" font-size="40" font-weight="800">0</text>
+            <text x="150" y="176" text-anchor="middle" fill="#E5B96B" font-size="13" font-weight="700">/ 108</text>
+            <text id="tulsi-tap-hint" x="150" y="196" text-anchor="middle" fill="rgba(247,219,160,0.58)" font-size="9.5"></text>
+          </svg>
+        </div>
+
+        <!-- STYLE 2: Divya Chakra -->
+        <div id="cview-chakra" class="cview hidden" style="width:100%;display:flex;align-items:center;justify-content:center;padding-top:24px;">
+          <svg viewBox="0 0 300 300" style="width:268px;max-width:100%;height:auto;">
+            <defs>
+              <path id="outerRingPath" d="M 150,154 m -120,0 a 120,120 0 1,1 240,0 a 120,120 0 1,1 -240,0" />
+              <path id="innerRingPath" d="M 150,154 m -92,0 a 92,92 0 1,1 184,0 a 92,92 0 1,1 -184,0" />
+              <linearGradient id="chakraArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F7DBA0" />
+                <stop offset="55%" stop-color="#E5B96B" />
+                <stop offset="100%" stop-color="#D96B27" />
+              </linearGradient>
+            </defs>
+            <g id="chakra-outer-g" class="rot-smooth">
+              <text fill="rgba(229,185,107,0.38)" font-size="10" font-weight="700">
+                <textPath href="#outerRingPath" id="chakra-outer-txt"></textPath>
+              </text>
+            </g>
+            <g id="chakra-inner-g" class="rot-smooth">
+              <text fill="rgba(247,219,160,0.58)" font-size="9.5" font-weight="700">
+                <textPath href="#innerRingPath" id="chakra-inner-txt"></textPath>
+              </text>
+            </g>
+            <circle cx="150" cy="154" r="68" fill="rgba(18,11,7,0.9)" stroke="rgba(229,185,107,0.2)" stroke-width="8" />
+            <circle id="chakra-arc" cx="150" cy="154" r="68" fill="none" stroke="url(#chakraArcGrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="427.25" stroke-dashoffset="427.25" transform="rotate(-90 150 154)" style="transition:stroke-dashoffset 0.25s ease;" />
+            <text id="chakra-num" x="150" y="152" text-anchor="middle" fill="#FDF7EC" font-size="40" font-weight="800">0</text>
+            <text x="150" y="176" text-anchor="middle" fill="#E5B96B" font-size="13" font-weight="700">/ 108</text>
+          </svg>
+        </div>
+
+        <!-- STYLE 3: Digital Tally -->
+        <div id="cview-tally" class="cview hidden" style="padding:36px 12px 14px;">
+          <div class="tally-body">
+            <div class="tally-lcd">
+              <div style="display:flex;justify-content:space-between;font-size:10px;opacity:0.75;">
+                <span>MALA: <b id="tally-mala">0</b></span>
+                <span>108</span>
+              </div>
+              <div id="tally-lcd-val" style="font-size:30px;font-weight:800;letter-spacing:3px;margin-top:2px;">00000</div>
+            </div>
+            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:10.5px;color:var(--text-muted);" data-i18n="styleTally">डिजिटल टैली</span>
+              <button class="btn-outline" style="padding:3px 10px;font-size:10px;" onclick="event.stopPropagation(); resetCurrentBead();" data-i18n="reset">रीसेट</button>
+            </div>
+            <div class="tally-thumb" data-i18n="chantBtn">जपें</div>
+          </div>
+        </div>
+
+        <!-- STYLE 4: Rudraksha Mala -->
+        <div id="cview-rudraksha" class="cview hidden" style="width:100%;display:flex;align-items:center;justify-content:center;padding-top:24px;">
+          <svg viewBox="0 0 300 300" style="width:268px;max-width:100%;height:auto;">
+            <defs>
+              <radialGradient id="rudraGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#8A4B2A" />
+                <stop offset="60%" stop-color="#4A210F" />
+                <stop offset="100%" stop-color="#220D05" />
+              </radialGradient>
+            </defs>
+            <g id="rudraksha-beads-g" class="rot-smooth"></g>
+            <circle cx="150" cy="28" r="10" fill="#D96B27" stroke="#F7DBA0" stroke-width="2" />
+            <circle cx="150" cy="154" r="56" fill="rgba(18,11,7,0.9)" stroke="rgba(229,185,107,0.38)" stroke-width="2" />
+            <text id="rudra-num" x="150" y="152" text-anchor="middle" fill="#FDF7EC" font-size="38" font-weight="800">0</text>
+            <text x="150" y="176" text-anchor="middle" fill="#E5B96B" font-size="13" font-weight="700">/ 108</text>
+          </svg>
+        </div>
+
+        <!-- STYLE 5: Naam Lekhan Quick View -->
+        <div id="cview-lekhan" class="cview hidden" style="width:100%;padding:42px 12px 12px;">
+          <div class="parchment-sheet">
+            <div style="padding:7px 12px;background:rgba(217,107,39,0.14);border-bottom:1px solid rgba(176,128,48,0.35);display:flex;justify-content:space-between;font-size:11px;font-weight:800;">
+              <span>॥ श्रीहरिः ॥</span>
+              <span id="quick-lekhan-badge">0 / 108</span>
+            </div>
+            <div id="quick-lekhan-list" style="height:185px;overflow-y:auto;padding:8px 12px;font-size:13px;font-weight:700;"></div>
+          </div>
+        </div>
+
+        <!-- STYLE 6: Shant Dhyan -->
+        <div id="cview-dhyan" class="cview hidden" style="width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:26px;">
+          <svg viewBox="0 0 240 240" style="width:215px;height:215px;">
+            <circle cx="120" cy="120" r="94" fill="none" stroke="rgba(229,185,107,0.14)" stroke-width="4" />
+            <circle id="dhyan-arc" cx="120" cy="120" r="94" fill="none" stroke="#E5B96B" stroke-width="4" stroke-linecap="round" stroke-dasharray="590.6" stroke-dashoffset="590.6" transform="rotate(-90 120 120)" style="transition:stroke-dashoffset 0.3s ease;" />
+            <text x="120" y="114" text-anchor="middle" fill="#F7DBA0" font-size="56" font-weight="700" style="filter:drop-shadow(0 0 14px rgba(229,185,107,0.55));">ॐ</text>
+            <text id="dhyan-num" x="120" y="156" text-anchor="middle" fill="rgba(247,219,160,0.85)" font-size="22" font-weight="700">0 / 108</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Today's Malas, Sankalp Progress & Quick Controls -->
+      <section class="card" style="padding:10px 14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="min-width:0;">
+            <div id="today-summary-text" style="font-size:13px;font-weight:700;color:var(--gold-bright);"></div>
+            <div id="lifetime-summary-text" style="font-size:10.5px;color:var(--text-muted);"></div>
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0;">
+            <button class="btn-outline" style="padding:5px 10px;" onclick="undoJaap()">-1</button>
+            <button class="btn-outline" style="padding:5px 10px;" onclick="resetCurrentBead()" data-i18n="reset">रीसेट</button>
+          </div>
+        </div>
+        <div class="sankalp-bar-bg">
+          <div id="sankalp-fill" class="sankalp-bar-fill"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== TAB 2: NAAM BUBBLE GAME ==================== -->
+    <main id="page-bubble" class="tab-page hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div>
+          <h2 style="font-size:16px;font-weight:800;color:var(--gold-bright);" data-i18n="bubbleTitle">नाम बबल साधना</h2>
+          <p style="font-size:11.5px;color:var(--text-muted);" class="editorial-italic" data-i18n="bubbleSub">पावन नाम के बुलबुलों को स्पर्श कर शांत जाप करें</p>
+        </div>
+        <button class="btn-gold" style="padding:7px 14px;font-size:12px;" id="btn-bubble-toggle" onclick="toggleBubbleGame()">⏸</button>
+      </div>
+
+      <div class="card" style="padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <span style="font-size:11.5px;font-weight:700;color:var(--text-muted);" data-i18n="bubbleSpeed">गति:</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn-outline active" id="spd-slow" onclick="setBubbleSpeed('slow')" data-i18n="speedSlow">धीमी</button>
+          <button class="btn-outline" id="spd-medium" onclick="setBubbleSpeed('medium')" data-i18n="speedMedium">मध्यम</button>
+        </div>
+      </div>
+
+      <section class="bubble-arena">
+        <div class="bubble-hud">
+          <div class="bubble-pill" id="bubble-mala-hud">🪷 0 / 108</div>
+          <div class="bubble-pill" id="bubble-session-hud">✨ 0</div>
+        </div>
+        <canvas id="bubble-canvas"></canvas>
+      </section>
+
+      <div class="card" style="padding:10px 12px;text-align:center;font-size:11.5px;color:var(--text-muted);" class="editorial-italic" data-i18n="bubbleNote">
+        कोई टाइमर नहीं • कोई हार नहीं • प्रत्येक स्पर्श आपके वास्तविक माला जाप में जुड़ता है
+      </div>
+    </main>
+
+    <!-- ==================== TAB 3: NAAM LEKHAN STUDIO ==================== -->
+    <main id="page-lekhan" class="tab-page hidden">
+      <div class="subtab-bar">
+        <button class="subtab-btn active" id="lsub-ledger" onclick="switchLekhanSub('ledger')" data-i18n="lekhanLedgerTab">📜 पुस्तिका लेखन</button>
+        <button class="subtab-btn" id="lsub-pad" onclick="switchLekhanSub('pad')" data-i18n="lekhanPadTab">✍️ हस्तलेखन पटल</button>
+      </div>
+
+      <div class="card" style="padding:8px 12px;display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:11.5px;font-weight:700;color:var(--text-muted);" data-i18n="inkColor">स्याही का रंग:</span>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button class="ink-dot active" style="background:#B91C1C;" onclick="setInkColor('#B91C1C', this)" title="Sacred Red"></button>
+          <button class="ink-dot" style="background:#D96B27;" onclick="setInkColor('#D96B27', this)" title="Saffron"></button>
+          <button class="ink-dot" style="background:#6B1D1D;" onclick="setInkColor('#6B1D1D', this)" title="Maroon"></button>
+        </div>
+      </div>
+
+      <!-- Sub-mode 3A: Sacred Ledger -->
+      <section id="lekhan-ledger-view" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="parchment-sheet">
+          <div style="padding:9px 14px;background:rgba(217,107,39,0.16);border-bottom:1.5px solid rgba(176,128,48,0.38);display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:12px;font-weight:800;color:#7A1F12;">卐 <span data-i18n="lekhanHeader">नाम लेखन पुस्तिका</span></span>
+            <button class="btn-outline" style="padding:2px 9px;font-size:10px;color:#6B1D1D;border-color:#B08030;" onclick="exportLekhanText()" data-i18n="exportTxt">निर्यात</button>
+          </div>
+          <div id="studio-notebook-lines" class="lekhan-lines"></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="lekhan-custom-input" class="form-input" />
+          <button class="btn-gold" style="white-space:nowrap;" onclick="inscribeNameFromStudio()" data-i18n="inscribeBtn">✍️ लिखें (+1)</button>
+        </div>
+      </section>
+
+      <!-- Sub-mode 3B: Freehand Writing Canvas -->
+      <section id="lekhan-pad-view" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="draw-wrap">
+          <div id="draw-watermark" class="draw-wm"></div>
+          <canvas id="lekhan-canvas"></canvas>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="font-size:11px;color:var(--text-muted);" data-i18n="brushSize">मोटाई:</span>
+            <input type="range" min="2" max="10" value="4" style="width:82px;" class="gold-slider" id="brush-size-slider" />
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-outline" onclick="clearDrawPad()" data-i18n="clearBtn">साफ़ करें</button>
+            <button class="btn-gold" onclick="offerHandwrittenJaap()" data-i18n="offerJaapBtn">🪷 अर्पण (+1)</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== TAB 4: DIGITAL SADHAK DAINANDINI ==================== -->
+    <main id="page-dainandini" class="tab-page hidden">
+      <div class="subtab-bar cols-4">
+        <button class="subtab-btn active" id="dsub-daily" onclick="switchDainSub('daily')" data-i18n="dainDaily">दैनिक</button>
+        <button class="subtab-btn" id="dsub-rules" onclick="switchDainSub('rules')" data-i18n="dainRules">नियमावली</button>
+        <button class="subtab-btn" id="dsub-prayashchit" onclick="switchDainSub('prayashchit')" data-i18n="dainPrayashchit">प्रायश्चित्त</button>
+        <button class="subtab-btn" id="dsub-monthly" onclick="switchDainSub('monthly')" data-i18n="dainMonthly">मासिक</button>
+      </div>
+
+      <!-- 4.1 Daily Log -->
+      <section id="dain-daily-view" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="card" style="padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <input type="date" id="dain-date-picker" class="form-input" style="width:auto;padding:5px 10px;" onchange="renderDainandiniDaily()" />
+          <div id="dain-day-score" style="font-size:12px;font-weight:700;color:var(--gold-bright);">✓ 0 • ० 0 • × 0</div>
+        </div>
+        <div style="font-size:11px;color:var(--text-muted);text-align:center;" data-i18n="dainLegend">
+          स्पर्श कर बदलें: — → ✓ ठीक पालन → ० साधारण → × नहीं पालन
+        </div>
+
+        <h3 style="font-size:13px;font-weight:800;color:var(--gold-bright);" data-i18n="grahanHeading">ग्रहण के १२ नियम</h3>
+        <div id="dain-grahan-list" style="display:flex;flex-direction:column;gap:7px;"></div>
+
+        <h3 style="font-size:13px;font-weight:800;color:var(--gold-bright);margin-top:6px;" data-i18n="tyagHeading">त्याग के १६ नियम</h3>
+        <div id="dain-tyag-list" style="display:flex;flex-direction:column;gap:7px;"></div>
+      </section>
+
+      <!-- 4.2 Rules Reference -->
+      <section id="dain-rules-view" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="card" style="padding:12px;">
+          <h3 style="font-size:13.5px;font-weight:800;color:var(--gold-bright);margin-bottom:8px;" data-i18n="grahanHeading">ग्रहण के १२ नियम</h3>
+          <div id="ref-grahan-list" style="display:flex;flex-direction:column;gap:8px;font-size:12px;"></div>
+        </div>
+        <div class="card" style="padding:12px;">
+          <h3 style="font-size:13.5px;font-weight:800;color:var(--gold-bright);margin-bottom:8px;" data-i18n="tyagHeading">त्याग के १६ नियम</h3>
+          <div id="ref-tyag-list" style="display:flex;flex-direction:column;gap:8px;font-size:12px;"></div>
+        </div>
+      </section>
+
+      <!-- 4.3 Prayashchit Vidhan & Log -->
+      <section id="dain-prayashchit-view" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="card" style="padding:12px;border-color:var(--saffron);background:rgba(217,107,39,0.12);">
+          <h3 style="font-size:13.5px;font-weight:800;color:var(--gold-bright);margin-bottom:5px;" data-i18n="prayashchitTitle">॥ प्रायश्चित्त-विधान ॥</h3>
+          <p style="font-size:12px;line-height:1.55;" data-i18n="prayashchitBody"></p>
+        </div>
+
+        <div class="card" style="padding:12px;display:flex;flex-direction:column;gap:8px;">
+          <h4 style="font-size:12.5px;font-weight:700;color:var(--gold-bright);" data-i18n="addPrayashchitTitle">प्रायश्चित्त दर्ज करें</h4>
+          <input type="text" id="pr-note-input" class="form-input" />
+          <div style="display:flex;gap:8px;">
+            <select id="pr-type-select" class="form-input" style="flex:1;">
+              <option value="jap1000" data-i18n="prOptJap">१,००० भगवन्नाम-जप</option>
+              <option value="upvas" data-i18n="prOptFast">एक समय का उपवास</option>
+              <option value="mala16" data-i18n="prOptMala">षोडश नाम मन्त्र १ माला</option>
+            </select>
+            <button class="btn-gold" onclick="addPrayashchitLog()" data-i18n="addBtn">जोड़ें</button>
+          </div>
+        </div>
+
+        <div id="prayashchit-log-list" style="display:flex;flex-direction:column;gap:7px;"></div>
+      </section>
+
+      <!-- 4.4 Monthly Summary, Profile & Backup -->
+      <section id="dain-monthly-view" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="card" style="padding:12px;">
+          <h3 style="font-size:13.5px;font-weight:800;color:var(--gold-bright);margin-bottom:8px;" data-i18n="monthlySummaryTitle">मासिक नियम-पालन सार</h3>
+          <div id="monthly-stats-box" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;"></div>
+        </div>
+
+        <div class="card" style="padding:12px;display:flex;flex-direction:column;gap:8px;">
+          <h3 style="font-size:13.5px;font-weight:800;color:var(--gold-bright);" data-i18n="profileTitle">साधक परिचय-पत्र</h3>
+          <input type="text" id="prof-name" class="form-input" onchange="saveProfile()" />
+          <input type="text" id="prof-id" class="form-input" onchange="saveProfile()" />
+          <input type="text" id="prof-sankalp" class="form-input" onchange="saveProfile()" />
+        </div>
+
+        <div class="card" style="padding:12px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-gold" style="flex:1;" onclick="exportBackupJson()" data-i18n="exportBackup">💾 बैकअप निर्यात</button>
+          <button class="btn-outline" style="flex:1;" onclick="document.getElementById('json-import-input').click()" data-i18n="importBackup">📂 बैकअप आयात</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== TAB 5: DIVYA NAAD & SETTINGS ==================== -->
+    <main id="page-sound" class="tab-page hidden">
+      <!-- Master Audio Player Card -->
+      <section class="card" style="padding:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div>
+            <h2 style="font-size:15px;font-weight:800;color:var(--gold-bright);" data-i18n="divyaNaadTitle">दिव्य नाद एवं ध्यान ध्वनि</h2>
+            <p style="font-size:11px;color:var(--text-muted);" id="sleep-timer-status" data-i18n="offlineSynthNote">100% ऑफ़लाइन ध्यान सिंथेसाइज़र</p>
+          </div>
+          <select id="sleep-timer-select" class="form-input" style="width:auto;padding:5px 8px;font-size:11px;" onchange="setSleepTimer(this.value)">
+            <option value="0" data-i18n="timerOff">टाइमर: बंद</option>
+            <option value="15">15 min</option>
+            <option value="30">30 min</option>
+            <option value="60">60 min</option>
+          </select>
+        </div>
+
+        <div id="waveform-box" class="waveform-box"></div>
+
+        <div class="transport-row">
+          <button class="transport-btn" onclick="resetAllAudio()" title="Reset">↺</button>
+          <button class="transport-power" id="btn-master-play" onclick="toggleMasterAudio()">▶</button>
+          <button class="transport-btn" onclick="stopAllAudio()" title="Stop">⏹</button>
+        </div>
+      </section>
+
+      <!-- 4 Independent Sound Channels -->
+      <section class="sound-grid">
+        <div class="card sound-card" id="scard-bansuri">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:12.5px;font-weight:700;color:var(--gold-bright);" data-i18n="sndBansuri">🪈 कृष्ण बंसी</span>
+            <button class="icon-btn" style="width:28px;height:28px;font-size:11px;" id="sbtn-bansuri" onclick="toggleChannel('bansuri')">▶</button>
+          </div>
+          <input type="range" min="0" max="100" value="55" class="gold-slider" oninput="setChannelVol('bansuri', this.value)" />
+        </div>
+
+        <div class="card sound-card" id="scard-rain">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:12.5px;font-weight:700;color:var(--gold-bright);" data-i18n="sndRain">🌧️ वर्षा नाद</span>
+            <button class="icon-btn" style="width:28px;height:28px;font-size:11px;" id="sbtn-rain" onclick="toggleChannel('rain')">▶</button>
+          </div>
+          <input type="range" min="0" max="100" value="45" class="gold-slider" oninput="setChannelVol('rain', this.value)" />
+        </div>
+
+        <div class="card sound-card" id="scard-om">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:12.5px;font-weight:700;color:var(--gold-bright);" data-i18n="sndOm">🕉️ दिव्य ध्वनि</span>
+            <button class="icon-btn" style="width:28px;height:28px;font-size:11px;" id="sbtn-om" onclick="toggleChannel('om')">▶</button>
+          </div>
+          <input type="range" min="0" max="100" value="50" class="gold-slider" oninput="setChannelVol('om', this.value)" />
+        </div>
+
+        <div class="card sound-card" id="scard-river">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:12.5px;font-weight:700;color:var(--gold-bright);" data-i18n="sndRiver">🌊 जल ध्वनि</span>
+            <button class="icon-btn" style="width:28px;height:28px;font-size:11px;" id="sbtn-river" onclick="toggleChannel('river')">▶</button>
+          </div>
+          <input type="range" min="0" max="100" value="40" class="gold-slider" oninput="setChannelVol('river', this.value)" />
+        </div>
+      </section>
+
+      <!-- Settings Panel -->
+      <section class="card" style="padding:14px;display:flex;flex-direction:column;gap:12px;">
+        <h3 style="font-size:14px;font-weight:800;color:var(--gold-bright);" data-i18n="settingsTitle">⚙️ साधना सेटिंग्स</h3>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <div style="font-size:12.5px;font-weight:700;" data-i18n="setWakeTitle">स्क्रीन जागृत रखें (Wake Lock)</div>
+            <div style="font-size:10.5px;color:var(--text-muted);" data-i18n="setWakeDesc">ऐप खुला रहने पर स्क्रीन बंद नहीं होगी</div>
+          </div>
+          <button id="sw-wake" class="switch on" onclick="toggleWakeLock()"><span class="switch-knob"></span></button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <div style="font-size:12.5px;font-weight:700;" data-i18n="setHapticTitle">कंपन प्रतिक्रिया (Haptic)</div>
+            <div style="font-size:10.5px;color:var(--text-muted);" data-i18n="setHapticDesc">मनका जपने और १०८ पूर्ण होने पर कंपन</div>
+          </div>
+          <button id="sw-haptic" class="switch on" onclick="togglePref('haptic')"><span class="switch-knob"></span></button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <div style="font-size:12.5px;font-weight:700;" data-i18n="setSoundTitle">मनका स्पर्श ध्वनि</div>
+            <div style="font-size:10.5px;color:var(--text-muted);" data-i18n="setSoundDesc">प्रत्येक स्पर्श पर कोमल तुलसी ध्वनि</div>
+          </div>
+          <button id="sw-sound" class="switch on" onclick="togglePref('soundClick')"><span class="switch-knob"></span></button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div style="font-size:12.5px;font-weight:700;" data-i18n="setGoalTitle">दैनिक संकल्प (जाप लक्ष्य)</div>
+          <input type="number" id="goal-input" class="form-input" style="width:92px;text-align:center;" min="108" step="108" onchange="updateDailyGoal(this.value)" />
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:4px;border-top:1px solid var(--border-gold);">
+          <button class="btn-outline" style="flex:1;" onclick="triggerPhotoUpload()" data-i18n="addImageBtn">📷 छवि जोड़ें</button>
+          <button class="btn-outline" style="flex:1;" onclick="restoreDefaultBanner()" data-i18n="defaultNameBtn">✕ मूल नाम</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-gold" style="flex:1;" onclick="exportBackupJson()" data-i18n="exportBackup">💾 बैकअप निर्यात</button>
+          <button class="btn-outline" style="flex:1;" onclick="document.getElementById('json-import-input').click()" data-i18n="importBackup">📂 बैकअप आयात</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== BOTTOM NAVIGATION (5 TABS) ==================== -->
+    <nav class="bottom-nav">
+      <div class="card bottom-nav-inner">
+        <button class="nav-item active" id="nav-jaap" onclick="switchTab('jaap')">
+          <span class="nav-ic">📿</span>
+          <span data-i18n="tabJaap">जाप माला</span>
+        </button>
+        <button class="nav-item" id="nav-bubble" onclick="switchTab('bubble')">
+          <span class="nav-ic">🫧</span>
+          <span data-i18n="tabBubble">नाम बबल</span>
+        </button>
+        <button class="nav-item" id="nav-lekhan" onclick="switchTab('lekhan')">
+          <span class="nav-ic">✍️</span>
+          <span data-i18n="tabLekhan">नाम लेखन</span>
+        </button>
+        <button class="nav-item" id="nav-dainandini" onclick="switchTab('dainandini')">
+          <span class="nav-ic">📖</span>
+          <span data-i18n="tabDain">दैनन्दिनी</span>
+        </button>
+        <button class="nav-item" id="nav-sound" onclick="switchTab('sound')">
+          <span class="nav-ic">🎵</span>
+          <span data-i18n="tabSound">दिव्य नाद</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ==================== COUNTER STYLE MODAL ==================== -->
+    <div id="style-modal" class="modal-backdrop hidden" onclick="closeStyleModal()">
+      <div class="card modal-box" onclick="event.stopPropagation()">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 style="font-size:15px;font-weight:800;color:var(--gold-bright);" data-i18n="chooseStyleTitle">काउंटर स्टाइल चुनें</h3>
+          <button class="icon-btn" onclick="closeStyleModal()">✕</button>
+        </div>
+        <div class="style-grid" id="style-modal-grid"></div>
+      </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. STRICTLY 3 SACRED MANTRAS & 3-LANGUAGE DICTIONARY (HI / EN / SA)
+    ========================================================================= */
+    const MANTRAS = [
+      {
+        id: 'vasudevaya',
+        short: { hi: 'ॐ नमो भगवते वासुदेवाय', en: 'Om Namo Bhagavate Vasudevaya', sa: 'ॐ नमो भगवते वासुदेवाय' },
+        text: 'ॐ नमो भगवते वासुदेवाय',
+        sub: { hi: 'द्वादशाक्षर महामंत्र', en: 'Om Namo Bhagavate Vasudevaya', sa: 'द्वादशाक्षर-महामन्त्रः' },
+        bubbleWord: 'ॐ नमो भगवते वासुदेवाय',
+        bubbleLines: ['ॐ नमो भगवते', 'वासुदेवाय']
+      },
+      {
+        id: 'sharnam',
+        short: { hi: 'श्री राधा कृष्णः शरणम्', en: 'Shri Radha Krishnah Sharnam', sa: 'श्रीराधाकृष्णः शरणम्' },
+        text: 'श्री राधा कृष्णः शरणम्',
+        sub: { hi: 'युगल शरण महामंत्र', en: 'Shri Radha Krishnah Sharnam', sa: 'युगल-शरणागति-मन्त्रः' },
+        bubbleWord: 'श्री राधा कृष्णः शरणम्',
+        bubbleLines: ['श्री राधा कृष्णः', 'शरणम्']
+      },
+      {
+        id: 'mahamantra',
+        short: { hi: 'राधे कृष्ण महामंत्र', en: 'Radhe Krishna Mahamantra', sa: 'राधे कृष्ण महामन्त्रः' },
+        text: 'राधे कृष्ण राधे कृष्ण कृष्ण कृष्ण राधे राधे। राधे श्याम राधे श्याम श्याम श्याम राधे राधे॥',
+        sub: { hi: 'युगल संकीर्तन महामंत्र', en: 'Radhe Krishna Radhe Krishna Krishna Krishna Radhe Radhe', sa: 'युगल-संकीर्तन-महामन्त्रः' },
+        bubbleWord: 'राधे कृष्ण राधे श्याम',
+        bubbleLines: ['राधे कृष्ण', 'राधे श्याम']
+      }
+    ];
+
+    const I18N = {
+      hi: {
+        appTitle: 'श्रीराधाकृष्ण: शरणम्',
+        streakPrefix: 'नित्य साधना •',
+        days: 'दिन',
+        wakeOn: '☀️ जागृत',
+        wakeOff: '🌙 सामान्य',
+        addImageBtn: '📷 छवि जोड़ें',
+        adjustImgBtn: '✥ समायोजित करें',
+        defaultNameBtn: '✕ मूल नाम',
+        adjVertical: '↕ ऊपर-नीचे',
+        adjHorizontal: '↔ बाएँ-दाएँ',
+        adjZoom: '🔍 ज़ूम',
+        dragHint: '✥ मुख मिलाने हेतु छवि को खींचें',
+        doneBtn: '✓ पूर्ण',
+        tapHint: 'जप हेतु स्पर्श करें',
+        reset: 'रीसेट',
+        chantBtn: 'जपें',
+        todayLbl: 'आज',
+        malaLbl: 'माला',
+        jaapLbl: 'जाप',
+        lifetimeLbl: 'कुल साधना',
+        goalLbl: 'लक्ष्य',
+        chooseStyleTitle: 'काउंटर स्टाइल चुनें',
+        styleTulsi: 'तुलसी माला',
+        styleChakra: 'दिव्य चक्र',
+        styleTally: 'डिजिटल टैली',
+        styleRudraksha: 'रुद्राक्ष माला',
+        styleLekhan: 'नाम लेखन',
+        styleDhyan: 'शांत ध्यान',
+        tabJaap: 'जाप माला',
+        tabBubble: 'नाम बबल',
+        tabLekhan: 'नाम लेखन',
+        tabDain: 'दैनन्दिनी',
+        tabSound: 'दिव्य नाद',
+        bubbleTitle: 'नाम बबल साधना',
+        bubbleSub: 'पावन नाम के बुलबुलों को स्पर्श कर शांत जाप करें',
+        bubbleSpeed: 'गति:',
+        speedSlow: 'धीमी',
+        speedMedium: 'मध्यम',
+        bubbleNote: 'कोई टाइमर नहीं • कोई हार नहीं • प्रत्येक स्पर्श आपके वास्तविक माला जाप में जुड़ता है',
+        lekhanLedgerTab: '📜 पुस्तिका लेखन',
+        lekhanPadTab: '✍️ हस्तलेखन पटल',
+        inkColor: 'स्याही का रंग:',
+        lekhanHeader: 'नाम लेखन पुस्तिका',
+        exportTxt: 'निर्यात',
+        inscribeBtn: '✍️ लिखें (+1)',
+        brushSize: 'मोटाई:',
+        clearBtn: 'साफ़ करें',
+        offerJaapBtn: '🪷 अर्पण (+1)',
+        dainDaily: 'दैनिक',
+        dainRules: 'नियमावली',
+        dainPrayashchit: 'प्रायश्चित्त',
+        dainMonthly: 'मासिक',
+        dainLegend: 'स्पर्श कर बदलें: — → ✓ ठीक पालन → ० साधारण → × नहीं पालन',
+        grahanHeading: 'ग्रहण के १२ नियम',
+        tyagHeading: 'त्याग के १६ नियम',
+        prayashchitTitle: '॥ प्रायश्चित्त-विधान ॥',
+        prayashchitBody: 'प्रत्येक भूल के लिये एक समय का उपवास अथवा भगवान् के किसी भी नाम का एक हजार जप—अथवा “हरे राम०” इस सोलह नामों के मन्त्र की एक माला का जप—प्रायश्चित्तस्वरूप करना चाहिये।',
+        addPrayashchitTitle: 'प्रायश्चित्त दर्ज करें',
+        prOptJap: '१,००० भगवन्नाम-जप',
+        prOptFast: 'एक समय का उपवास',
+        prOptMala: 'षोडश नाम मन्त्र १ माला',
+        addBtn: 'जोड़ें',
+        monthlySummaryTitle: 'मासिक नियम-पालन सार',
+        profileTitle: 'साधक परिचय-पत्र',
+        exportBackup: '💾 बैकअप निर्यात',
+        importBackup: '📂 बैकअप आयात',
+        divyaNaadTitle: 'दिव्य नाद एवं ध्यान ध्वनि',
+        offlineSynthNote: '100% ऑफ़लाइन ध्यान सिंथेसाइज़र',
+        timerOff: 'टाइमर: बंद',
+        sndBansuri: '🪈 कृष्ण बंसी',
+        sndRain: '🌧️ वर्षा नाद',
+        sndOm: '🕉️ दिव्य ध्वनि',
+        sndRiver: '🌊 जल ध्वनि',
+        settingsTitle: '⚙️ साधना सेटिंग्स',
+        setWakeTitle: 'स्क्रीन जागृत रखें (Wake Lock)',
+        setWakeDesc: 'ऐप खुला रहने पर स्क्रीन बंद नहीं होगी',
+        setHapticTitle: 'कंपन प्रतिक्रिया (Haptic)',
+        setHapticDesc: 'मनका जपने और १०८ पूर्ण होने पर कंपन',
+        setSoundTitle: 'मनका स्पर्श ध्वनि',
+        setSoundDesc: 'प्रत्येक स्पर्श पर कोमल तुलसी ध्वनि',
+        setGoalTitle: 'दैनिक संकल्प (जाप लक्ष्य)',
+        malaCompleteMsg: '🪷 १०८ माला पूर्ण! श्रीराधाकृष्णार्पणमस्तु',
+        wakeFallbackMsg: 'ब्राउज़र ने वेक-लॉक सीमित किया है',
+        photoSavedMsg: 'पावन छवि सहेजी गई',
+        defaultRestoredMsg: 'मूल श्रीराधाकृष्ण: शरणम् बैनर पुनर्स्थापित'
+      },
+      en: {
+        appTitle: 'Shri Radha Krishna Sharnam',
+        streakPrefix: 'Daily Sadhana •',
+        days: 'Days',
+        wakeOn: '☀️ Awake',
+        wakeOff: '🌙 Sleep',
+        addImageBtn: '📷 Add Image',
+        adjustImgBtn: '✥ Adjust',
+        defaultNameBtn: '✕ Default Name',
+        adjVertical: '↕ Up / Down',
+        adjHorizontal: '↔ Left / Right',
+        adjZoom: '🔍 Zoom',
+        dragHint: '✥ Drag image to frame the face',
+        doneBtn: '✓ Done',
+        tapHint: 'Tap anywhere to chant',
+        reset: 'Reset',
+        chantBtn: 'Chant',
+        todayLbl: 'Today',
+        malaLbl: 'Malas',
+        jaapLbl: 'Jaap',
+        lifetimeLbl: 'Lifetime',
+        goalLbl: 'Goal',
+        chooseStyleTitle: 'Choose Counter Style',
+        styleTulsi: 'Tulsi Mala',
+        styleChakra: 'Divya Chakra',
+        styleTally: 'Digital Tally',
+        styleRudraksha: 'Rudraksha Mala',
+        styleLekhan: 'Naam Lekhan',
+        styleDhyan: 'Shant Dhyan',
+        tabJaap: 'Jaap Mala',
+        tabBubble: 'Naam Bubble',
+        tabLekhan: 'Naam Lekhan',
+        tabDain: 'Dainandini',
+        tabSound: 'Divya Naad',
+        bubbleTitle: 'Naam Bubble Sadhana',
+        bubbleSub: 'Gently tap luminous bubbles bearing the Sacred Name',
+        bubbleSpeed: 'Drift Pace:',
+        speedSlow: 'Slow',
+        speedMedium: 'Medium',
+        bubbleNote: 'No timers • No game over • Every gentle tap adds to your real 108-bead Mala count',
+        lekhanLedgerTab: '📜 Sacred Ledger',
+        lekhanPadTab: '✍️ Freehand Pad',
+        inkColor: 'Sacred Ink:',
+        lekhanHeader: 'Naam Lekhan Register',
+        exportTxt: 'Export',
+        inscribeBtn: '✍️ Inscribe (+1)',
+        brushSize: 'Stroke:',
+        clearBtn: 'Clear',
+        offerJaapBtn: '🪷 Offer (+1)',
+        dainDaily: 'Daily Log',
+        dainRules: 'Rules',
+        dainPrayashchit: 'Prayashchit',
+        dainMonthly: 'Monthly',
+        dainLegend: 'Tap status to cycle: — → ✓ Full → ० Partial → × Missed',
+        grahanHeading: '12 Grahan Rules (Observances)',
+        tyagHeading: '16 Tyag Rules (Restraints)',
+        prayashchitTitle: '॥ Prayashchit Vidhan (Atonement) ॥',
+        prayashchitBody: 'For each lapse in observance, perform a one-meal fast, or chant 1,000 repetitions of any Sacred Name of the Lord, or complete one full 108-bead Mala of the 16-name Mahamantra as atonement.',
+        addPrayashchitTitle: 'Record Prayashchit Entry',
+        prOptJap: '1,000 Sacred Naam Jaap',
+        prOptFast: 'One-Meal Fast (Upvas)',
+        prOptMala: '1 Mala of 16-Name Mantra',
+        addBtn: 'Add',
+        monthlySummaryTitle: 'Monthly Observance Summary',
+        profileTitle: 'Sadhak Identity Profile',
+        exportBackup: '💾 Export Backup',
+        importBackup: '📂 Import Backup',
+        divyaNaadTitle: 'Divya Naad & Meditation Mixer',
+        offlineSynthNote: '100% Offline Sacred Sound Synthesizer',
+        timerOff: 'Timer: Off',
+        sndBansuri: '🪈 Krishna Bansuri',
+        sndRain: '🌧️ Varsha Naad',
+        sndOm: '🕉️ Divya Dhwani',
+        sndRiver: '🌊 Jal Dhwani',
+        settingsTitle: '⚙️ Sadhana Settings',
+        setWakeTitle: 'Keep Screen Awake (Wake Lock)',
+        setWakeDesc: 'Prevents the screen from sleeping while app is open',
+        setHapticTitle: 'Haptic Feedback',
+        setHapticDesc: 'Gentle vibration per bead & double pulse at 108',
+        setSoundTitle: 'Tulsi Bead Click',
+        setSoundDesc: 'Soft wooden bead tone on every tap',
+        setGoalTitle: 'Daily Sankalp (Jaap Goal)',
+        malaCompleteMsg: '🪷 108 Mala Complete! Offered to Shri Radha Krishna',
+        wakeFallbackMsg: 'Browser restricted Screen Wake Lock',
+        photoSavedMsg: 'Sacred image saved offline',
+        defaultRestoredMsg: 'Restored constant Shri Radha Krishna Sharnam banner'
+      },
+      sa: {
+        appTitle: 'श्रीराधाकृष्ण: शरणम्',
+        streakPrefix: 'नित्यसाधना •',
+        days: 'दिनानि',
+        wakeOn: '☀️ पटलः जागृतः',
+        wakeOff: '🌙 सामान्यम्',
+        addImageBtn: '📷 चित्रं योजयतु',
+        adjustImgBtn: '✥ समायोजनम्',
+        defaultNameBtn: '✕ मूलनाम',
+        adjVertical: '↕ ऊर्ध्वम्-अधः',
+        adjHorizontal: '↔ वाम-दक्षिणम्',
+        adjZoom: '🔍 विस्तारः',
+        dragHint: '✥ मुखं स्थापयितुं चित्रं कर्षतु',
+        doneBtn: '✓ पूर्णम्',
+        tapHint: 'जपाय स्पृशतु',
+        reset: 'पुनःस्थापनम्',
+        chantBtn: 'जपतु',
+        todayLbl: 'अद्य',
+        malaLbl: 'मालाः',
+        jaapLbl: 'जपः',
+        lifetimeLbl: 'सम्पूर्णजपः',
+        goalLbl: 'सङ्कल्पः',
+        chooseStyleTitle: 'गणनशैलीं चिनुत',
+        styleTulsi: 'तुलसीमाला',
+        styleChakra: 'दिव्यचक्रम्',
+        styleTally: 'अङ्कगणकः',
+        styleRudraksha: 'रुद्राक्षमाला',
+        styleLekhan: 'नामलेखनम्',
+        styleDhyan: 'शान्तध्यानम्',
+        tabJaap: 'जपमाला',
+        tabBubble: 'नाम-बुद्बुदः',
+        tabLekhan: 'नामलेखनम्',
+        tabDain: 'दैनन्दिनी',
+        tabSound: 'दिव्यनादः',
+        bubbleTitle: 'नाम-बुद्बुद-साधना',
+        bubbleSub: 'पावननामयुक्तान् बुद्बुदान् स्पृष्ट्वा शान्तं जपं कुरुत',
+        bubbleSpeed: 'गतिः:',
+        speedSlow: 'मन्दा',
+        speedMedium: 'मध्यमा',
+        bubbleNote: 'न कालसीमा • न पराजयः • प्रत्येकं स्पर्शः वास्तविकमालायां युज्यते',
+        lekhanLedgerTab: '📜 पुस्तिकालेखनम्',
+        lekhanPadTab: '✍️ हस्तलेखनपटलम्',
+        inkColor: 'मसीवर्णः:',
+        lekhanHeader: 'नामलेखनपुस्तिका',
+        exportTxt: 'निर्यातः',
+        inscribeBtn: '✍️ लिखतु (+1)',
+        brushSize: 'स्थूलता:',
+        clearBtn: 'मार्जयतु',
+        offerJaapBtn: '🪷 समर्पणम् (+1)',
+        dainDaily: 'दैनिकम्',
+        dainRules: 'नियमावली',
+        dainPrayashchit: 'प्रायश्चित्तम्',
+        dainMonthly: 'मासिकम्',
+        dainLegend: 'स्पर्शेन परिवर्तयतु: — → ✓ पूर्णम् → ० साधारणम् → × त्रुटिः',
+        grahanHeading: 'ग्रहणस्य १२ नियमाः',
+        tyagHeading: 'त्यागस्य १६ नियमाः',
+        prayashchitTitle: '॥ प्रायश्चित्त-विधानम् ॥',
+        prayashchitBody: 'प्रत्येकस्मिन् प्रमादे एककालिकः उपवासः अथवा भगवतः कस्यापि नाम्नः सहस्रजपः अथवा षोडशनाममन्त्रस्य एका माला प्रायश्चित्तरूपेण कर्तव्या।',
+        addPrayashchitTitle: 'प्रायश्चित्तलेखनम्',
+        prOptJap: '१,००० भगवन्नाम-जपः',
+        prOptFast: 'एककालिकः उपवासः',
+        prOptMala: 'षोडशनाममन्त्रस्य १ माला',
+        addBtn: 'योजयतु',
+        monthlySummaryTitle: 'मासिकनियमपालनसारः',
+        profileTitle: 'साधकपरिचयपत्रम्',
+        exportBackup: '💾 रक्षणनिर्यातः',
+        importBackup: '📂 रक्षणआयातः',
+        divyaNaadTitle: 'दिव्यनादः ध्यानध्वनिश्च',
+        offlineSynthNote: 'पूर्णतः अन्तर्जालरहितः ध्याननादः',
+        timerOff: 'कालमापकः: निरुद्धः',
+        sndBansuri: '🪈 कृष्णवंशी',
+        sndRain: '🌧️ वर्षानादः',
+        sndOm: '🕉️ दिव्यध्वनिः',
+        sndRiver: '🌊 जलध्वनिः',
+        settingsTitle: '⚙️ साधनाविन्यासः',
+        setWakeTitle: 'पटलं जागृतं स्थापयतु',
+        setWakeDesc: 'अनुप्रयोगे उद्घाटिते पटलं न निद्रास्यति',
+        setHapticTitle: 'कम्पनसंकेतः',
+        setHapticDesc: 'मनकाजपे १०८ पूर्तौ च कम्पनम्',
+        setSoundTitle: 'तुलसीमनकाध्वनिः',
+        setSoundDesc: 'प्रत्येकस्पर्शे मृदुध्वनिः',
+        setGoalTitle: 'दैनिकसङ्कल्पः (जपलक्ष्यम्)',
+        malaCompleteMsg: '🪷 १०८ माला पूर्णा! श्रीराधाकृष्णार्पणमस्तु',
+        wakeFallbackMsg: 'जालविचरकेण पटलजागरणं निरुद्धम्',
+        photoSavedMsg: 'पावनचित्रं रक्षितम्',
+        defaultRestoredMsg: 'मूलं श्रीराधाकृष्ण: शरणम् पुनःस्थापितम्'
+      }
+    };
+
+    const GRAHAN_RULES = [
+      { id: 'g1', hi: 'सबमें भगवद्बुद्धि', en: 'See God in All Beings', sa: 'सर्वत्र भगवद्बुद्धिः', desc: { hi: 'जिस-किसीसे व्यवहार करना पड़े, उसको भगवत्स्वरूप समझना।', en: 'Regard every person you interact with as a manifestation of the Divine.', sa: 'येन केनापि सह व्यवहारे तं भगवत्स्वरूपं मन्येत।' } },
+      { id: 'g2', hi: 'भगवत्स्मरण', en: 'Constant Remembrance', sa: 'भगवत्स्मरणम्', desc: { hi: 'प्रत्येक पंद्रह मिनटपर भगवान्के नाम, रूप, लीला, गुण आदिका स्मरण करना।', en: 'Remember the Lord’s Name, Form, Pastimes, and Virtues every 15 minutes.', sa: 'प्रतिपञ्चदशनिमेषं भगवतः नामरूपलीलागुणानां स्मरणम्।' } },
+      { id: 'g3', hi: 'सूर्योदयसे पूर्व जागरण', en: 'Wake Before Sunrise', sa: 'सूर्योदयात् पूर्वं जागरणम्', desc: { hi: 'सूर्य-उदय होनेसे पहले ही उठ जाना।', en: 'Rise from sleep before sunrise every morning.', sa: 'सूर्योदयात् प्रागेव शयनात् उत्थानम्।' } },
+      { id: 'g4', hi: 'प्रातःस्मरण और प्रणाम', en: 'Morning Prayer & Bow', sa: 'प्रातःस्मरणं प्रणामश्च', desc: { hi: 'प्रातःकाल उठते ही भगवान्का स्मरण करना और पृथ्वीमाताको प्रणाम करना।', en: 'Remember God immediately upon waking and bow to Mother Earth.', sa: 'प्रातः उत्थाय एव भगवत्स्मरणं पृथ्वीमातुः प्रणामश्च।' } },
+      { id: 'g5', hi: 'गुरुजन-अभिवादन', en: 'Respect to Elders', sa: 'गुरुजनाभिवादनम्', desc: { hi: 'माता-पिता, गुरु एवं वृद्धोंको प्रतिदिन श्रद्धापूर्वक प्रणाम करना।', en: 'Offer daily reverent salutations to parents, gurus, and elders.', sa: 'मातापितृगुरुवृद्धानां प्रतिदिनं श्रद्धापूर्वकं प्रणामः।' } },
+      { id: 'g6', hi: 'संध्या-गायत्री-सेवन', en: 'Sandhya & Gayatri', sa: 'सन्ध्या-गायत्री-सेवनम्', desc: { hi: 'प्रातः-सायं दोनों समय संध्या, पूजा, पाठ, नामजप एवं प्रार्थना करना।', en: 'Perform morning and evening Sandhya, Gayatri, worship, or prayer.', sa: 'प्रातःसायं सन्ध्यापूजापाठनामजपप्रार्थनादि-अनुष्ठानम्।' } },
+      { id: 'g7', hi: 'गीता एवं रामायण-अध्ययन', en: 'Gita & Ramayana Study', sa: 'गीता-रामायण-अध्ययनम्', desc: { hi: 'प्रतिदिन श्रीमद्भगवद्गीताके एक अध्याय एवं श्रीरामचरितमानसके १० दोहोंका पाठ।', en: 'Read one chapter of Shrimad Bhagavad Gita and 10 verses of Ramcharitmanas daily.', sa: 'प्रतिदिनं गीतायाः एकस्य अध्यायस्य मानसस्य दशदोहानां च पाठः।' } },
+      { id: 'g8', hi: 'सत्संग-स्वाध्याय', en: 'Satsang & Swadhyaya', sa: 'सत्सङ्गः स्वाध्यायश्च', desc: { hi: 'प्रतिदिन कम-से-कम आधा घंटा सत्संग अथवा धर्मग्रन्थोंका स्वाध्याय करना।', en: 'Spend at least 30 minutes daily in Satsang or sacred scriptural study.', sa: 'प्रतिदिनम् अर्धघण्टापर्यन्तं सत्सङ्गः धर्मग्रन्थस्वाध्यायो वा।' } },
+      { id: 'g9', hi: 'भगवन्नाम-जप', en: 'Daily Naam Jaap', sa: 'भगवन्नाम-जपः', desc: { hi: 'प्रतिदिन भगवान्के प्रिय नामका कम-से-कम १,००० जप या षोडश मन्त्रकी १ माला।', en: 'Chant at least 1,000 repetitions of your chosen Divine Name daily.', sa: 'प्रतिदिनं प्रियभगवन्नाम्नः सहस्रजपः एका माला वा।' } },
+      { id: 'g10', hi: 'कर्तव्यपालन', en: 'Diligent Duty', sa: 'कर्तव्यपालनम्', desc: { hi: 'घर अथवा बाहर अपने कर्तव्यका उत्साह और प्रेमसे निर्वाह करना।', en: 'Perform all domestic and professional duties with enthusiasm and love.', sa: 'स्वकीयकर्तव्यानाम् उत्साहेन प्रेम्णा च निर्वाहः।' } },
+      { id: 'g11', hi: 'पवित्र वस्त्र-धारण', en: 'Pure Traditional Attire', sa: 'पवित्रवस्त्रधारणम्', desc: { hi: 'यथासाध्य देशी—हाथके बुने या हैंडलूम के पवित्र कपड़े पहनना।', en: 'Wear clean, modest, and preferably handwoven traditional attire.', sa: 'यथासाध्यं देशीय-हस्तनिर्मित-पवित्रवस्त्रधारणम्।' } },
+      { id: 'g12', hi: 'नियम-पालन-निरीक्षण', en: 'Evening Self-Review', sa: 'नियमपालननिरीक्षणम्', desc: { hi: 'सायंकाल १५ मिनट अपने नियम-पालनकी जाँच कर दैनन्दिनी भरना।', en: 'Spend 15 minutes each evening reviewing observances and updating this diary.', sa: 'सायं पञ्चदशनिमेषं नियमपालनपरीक्षणं दैनन्दिनीपूरणं च।' } }
+    ];
+
+    const TYAG_RULES = [
+      { id: 't1', hi: 'पर-अहित-त्याग', en: 'Avoid Harming Others', sa: 'पर-अहित-त्यागः', desc: { hi: 'जान-बूझकर किसीका अहित न करना।', en: 'Never knowingly cause harm to any living being.', sa: 'जानन् कस्यापि अहितं न कुर्यात्।' } },
+      { id: 't2', hi: 'असत्य-त्याग', en: 'Abstain from Falsehood', sa: 'असत्यत्यागः', desc: { hi: 'जान-बूझकर असत्य नहीं बोलना।', en: 'Never knowingly speak an untruth.', sa: 'जानन् असत्यं न वदेत्।' } },
+      { id: 't3', hi: 'परस्वापहरण-त्याग', en: 'No Usurping Others’ Rights', sa: 'परस्वापहरणत्यागः', desc: { hi: 'जान-बूझकर किसी दूसरेका हक न लेना।', en: 'Never take what rightfully belongs to another.', sa: 'अन्यस्य अधिकारं धनं वा न हरेत्।' } },
+      { id: 't4', hi: 'परस्त्री-परपुरुष स्पर्शत्याग', en: 'Modesty & Restraint', sa: 'परस्त्री-परपुरुष-स्पर्शत्यागः', desc: { hi: 'मर्यादा एवं ब्रह्मचर्यका पालन करना।', en: 'Maintain strict physical modesty and purity of conduct.', sa: 'मर्यादायाः ब्रह्मचर्यस्य च सम्यक् पालनम्।' } },
+      { id: 't5', hi: 'क्रोध-त्याग', en: 'Renounce Anger', sa: 'क्रोधत्यागः', desc: { hi: 'मनमें क्रोध न लाना और आ भी जाय तो बाहर प्रकट न करना।', en: 'Avoid anger in mind; if it arises, restrain all harsh speech or action.', sa: 'मनसि क्रोधं न आनयेत्, आगतेऽपि बहिः न प्रकाशयेत्।' } },
+      { id: 't6', hi: 'परापवाद-त्याग', en: 'No Backbiting or Slander', sa: 'परापवादत्यागः', desc: { hi: 'जान-बूझकर किसीकी चुगली या निन्दा न करना।', en: 'Abstain from criticizing, gossiping, or slandering anyone.', sa: 'कस्यापि निन्दां पैशुन्यं वा न कुर्यात्।' } },
+      { id: 't7', hi: 'मिथ्या साक्ष्य-त्याग', en: 'No False Witness', sa: 'मिथ्यासाक्ष्यत्यागः', desc: { hi: 'झूठी गवाही नहीं देना।', en: 'Never give false testimony.', sa: 'मिथ्यासाक्ष्यं कदापि न दद्यात्।' } },
+      { id: 't8', hi: 'अश्लील विनोद-त्याग', en: 'No Vulgar Humor', sa: 'अश्लीलविनोदत्यागः', desc: { hi: 'गंदी हँसी-मजाक न करना।', en: 'Refrain from vulgar jokes or indecent humor.', sa: 'अश्लीलपरिहासं न कुर्यात्।' } },
+      { id: 't9', hi: 'चर्मसेवन-त्याग', en: 'Avoid Leather Items', sa: 'चर्मसेवनत्यागः', desc: { hi: 'चमड़ेके बेल्ट, पर्स, घड़ीके पट्टे आदिका व्यवहार न करना।', en: 'Avoid using leather wallets, belts, straps, and accessories.', sa: 'चर्मनिर्मितवस्तूनां व्यवहारं न कुर्यात्।' } },
+      { id: 't10', hi: 'मादक वस्तु-त्याग', en: 'No Intoxicants', sa: 'मादकवस्तुत्यागः', desc: { hi: 'तम्बाकू, सिगरेट-बीड़ी, भाँग, मद्य आदिका सेवन न करना।', en: 'Complete abstinence from tobacco, alcohol, and all intoxicants.', sa: 'तम्बाकू-मद्यादि-मादकद्रव्याणां सर्वथा त्यागः।' } },
+      { id: 't11', hi: 'व्यर्थ समय-त्याग', en: 'No Wasting Time', sa: 'व्यर्थसमयत्यागः', desc: { hi: 'ताश, चौपड़ एवं व्यर्थकी बातोंमें समय नष्ट न करना।', en: 'Avoid idle chatter and frivolous time-wasting pastimes.', sa: 'वृथावार्तालापेन समयं न नाशयेत्।' } },
+      { id: 't12', hi: 'वेश्यानृत्य-त्याग', en: 'Avoid Indecent Shows', sa: 'वेश्यानृत्यत्यागः', desc: { hi: 'अमर्यादित नृत्य एवं प्रदर्शन न देखना।', en: 'Abstain from watching indecent performances.', sa: 'अमर्यादितनृत्यप्रदर्शनानि न पश्येत्।' } },
+      { id: 't13', hi: 'चित्रपट-दर्शन-त्याग', en: 'Avoid Cinema / Distractions', sa: 'चित्रपटदर्शनत्यागः', desc: { hi: 'सिनेमा (किसी भी प्रकारका) न देखना।', en: 'Abstain from worldly cinema and distracting entertainment.', sa: 'सांसारिकचलच्चित्रदर्शनस्य त्यागः।' } },
+      { id: 't14', hi: 'द्यूत-त्याग', en: 'No Gambling', sa: 'द्यूतत्यागः', desc: { hi: 'किसी भी हालतमें, किसी प्रकारका जुआ न खेलना।', en: 'Never engage in any form of gambling.', sa: 'कस्यामपि अवस्थायां द्यूतक्रीडां न कुर्यात्।' } },
+      { id: 't15', hi: 'अभक्ष्य-भक्षण-त्याग', en: 'Sattvic Diet Only', sa: 'अभक्ष्यभक्षणत्यागः', desc: { hi: 'मांस-मद्य तथा लहसुन-प्याजका सेवन न करना।', en: 'Strictly avoid meat, alcohol, onion, and garlic.', sa: 'मांस-मद्य-लशुन-पलाण्डूनां सर्वथा त्यागः।' } },
+      { id: 't16', hi: 'हिंसायुक्त वस्तु-त्याग', en: 'Avoid Violence-Based Goods', sa: 'हिंसायुक्तवस्तुत्यागः', desc: { hi: 'चमड़ेके जूते, चर्बीयुक्त साबुन तथा लाखकी चूड़ियोंका त्याग करना।', en: 'Avoid leather shoes, animal-fat soaps, and lac bangles.', sa: 'चर्मपादुका-वसायुक्तफेनक-लाक्षावलयानां त्यागः।' } }
+    ];
+
+    /* =========================================================================
+       2. PERSISTENT OFFLINE STATE (localStorage)
+    ========================================================================= */
+    const STORAGE_KEY = 'srks_sadhana_pwa_v3';
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+
+    function defaultState() {
+      const counts = {};
+      MANTRAS.forEach(m => {
+        counts[m.id] = { bead: 0, today: 0, malasToday: 0, lifetime: 0, malasLife: 0 };
+      });
+      return {
+        lang: 'hi',
+        activeTab: 'jaap',
+        activeMantra: 'sharnam',
+        counterStyle: 'tulsi',
+        dailyGoal: 1080,
+        lastDate: todayStr(),
+        streak: 1,
+        prefs: { wakeLock: true, haptic: true, soundClick: true },
+        customBannerImg: null,
+        customImgPosX: 50,
+        customImgPosY: 25,
+        customImgZoom: 100,
+        counts,
+        lekhanEntries: [],
+        dainLogs: {},
+        prayashchitLogs: [],
+        profile: { name: '', memberId: '', sankalp: '' }
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const def = defaultState();
+        const merged = { ...def, ...parsed, prefs: { ...def.prefs, ...(parsed.prefs || {}) }, profile: { ...def.profile, ...(parsed.profile || {}) } };
+        MANTRAS.forEach(m => {
+          if (!merged.counts[m.id]) merged.counts[m.id] = { bead: 0, today: 0, malasToday: 0, lifetime: 0, malasLife: 0 };
+        });
+        // Daily rollover check
+        const t = todayStr();
+        if (merged.lastDate !== t) {
+          const prev = new Date(merged.lastDate);
+          const curr = new Date(t);
+          const diffDays = Math.round((curr - prev) / 86400000);
+          merged.streak = diffDays === 1 ? (merged.streak || 1) + 1 : 1;
+          merged.lastDate = t;
+          Object.values(merged.counts).forEach(c => { c.today = 0; c.malasToday = 0; });
+        }
+        return merged;
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    const t = (key) => (I18N[state.lang] && I18N[state.lang][key]) || I18N.hi[key] || key;
+    const getMantra = () => MANTRAS.find(m => m.id === state.activeMantra) || MANTRAS[1];
+
+    /* =========================================================================
+       3. SCREEN WAKE LOCK API (AUTO-AWAKE + VISIBILITY RE-ACQUIRE)
+    ========================================================================= */
+    let wakeLockSentinel = null;
+
+    async function requestWakeLock(silent = true) {
+      if (!state.prefs.wakeLock) return;
+      if (!('wakeLock' in navigator)) {
+        updateWakeUI(false);
+        if (!silent) showToast(t('wakeFallbackMsg'));
+        return;
+      }
+      try {
+        if (wakeLockSentinel) return;
+        wakeLockSentinel = await navigator.wakeLock.request('screen');
+        wakeLockSentinel.addEventListener('release', () => {
+          wakeLockSentinel = null;
+          updateWakeUI(false);
+        });
+        updateWakeUI(true);
+      } catch (err) {
+        updateWakeUI(false);
+        if (!silent) showToast(t('wakeFallbackMsg'));
+      }
+    }
+
+    async function releaseWakeLock() {
+      try {
+        if (wakeLockSentinel) {
+          await wakeLockSentinel.release();
+          wakeLockSentinel = null;
+        }
+      } catch (e) {}
+      updateWakeUI(false);
+    }
+
+    function toggleWakeLock() {
+      state.prefs.wakeLock = !state.prefs.wakeLock;
+      saveState();
+      if (state.prefs.wakeLock) {
+        requestWakeLock(false);
+      } else {
+        releaseWakeLock();
+      }
+      syncSettingsUI();
+    }
+
+    function updateWakeUI(isActive) {
+      const pill = document.getElementById('wake-pill');
+      const txt = document.getElementById('wake-pill-text');
+      const on = state.prefs.wakeLock && isActive;
+      pill.classList.toggle('awake', on);
+      txt.textContent = on ? t('wakeOn') : t('wakeOff');
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && state.prefs.wakeLock) {
+        requestWakeLock(true);
+      }
+    });
+
+    // Re-acquire on first user gesture if browser blocked initial load request
+    window.addEventListener('pointerdown', () => {
+      if (state.prefs.wakeLock && !wakeLockSentinel) requestWakeLock(true);
+    }, { passive: true });
+
+    /* =========================================================================
+       4. DYNAMIC 512x512 PWA ICON & STANDALONE MANIFEST (OFFLINE)
+    ========================================================================= */
+    function generatePwaIconAndManifest() {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+
+      const finish = () => {
+        const iconUrl = c.toDataURL('image/png');
+        document.getElementById('dynamic-favicon').href = iconUrl;
+        document.getElementById('dynamic-apple-icon').href = iconUrl;
+
+        const manifest = {
+          name: 'श्रीराधाकृष्ण: शरणम् — Naam Jaap & Digital Sadhana',
+          short_name: 'श्रीराधाकृष्ण:',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#120B07',
+          theme_color: '#120B07',
+          icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        document.getElementById('dynamic-manifest').href = URL.createObjectURL(blob);
+      };
+
+      if (state.customBannerImg) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.fillStyle = '#120B07';
+          ctx.fillRect(0, 0, 512, 512);
+          const scale = Math.max(512 / img.width, 512 / img.height);
+          const w = img.width * scale, h = img.height * scale;
+          ctx.drawImage(img, (512 - w) / 2, (512 - h) / 2, w, h);
+          ctx.strokeStyle = '#E5B96B';
+          ctx.lineWidth = 18;
+          ctx.strokeRect(18, 18, 476, 476);
+          finish();
+        };
+        img.onerror = () => drawDefaultIcon(ctx, finish);
+        img.src = state.customBannerImg;
+      } else {
+        drawDefaultIcon(ctx, finish);
+      }
+    }
+
+    function drawDefaultIcon(ctx, done) {
+      const grad = ctx.createRadialGradient(256, 256, 40, 256, 256, 280);
+      grad.addColorStop(0, '#4E1714');
+      grad.addColorStop(0.6, '#260C08');
+      grad.addColorStop(1, '#120B07');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 512, 512);
+
+      // Ornate Golden Medallion Rings
+      ctx.strokeStyle = '#E5B96B';
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.arc(256, 256, 224, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(247, 219, 160, 0.55)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(256, 256, 206, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = '#F7DBA0';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = 'bold 28px serif';
+      ctx.fillText('॥ श्रीहरिः ॥', 256, 154);
+
+      ctx.font = 'bold 54px serif';
+      ctx.fillStyle = '#FFE4A0';
+      ctx.fillText('श्रीराधाकृष्ण:', 256, 246);
+      ctx.font = 'bold 48px serif';
+      ctx.fillText('शरणम्', 256, 316);
+
+      ctx.font = '32px serif';
+      ctx.fillText('🪷', 256, 392);
+      done();
+    }
+
+    /* =========================================================================
+       5. CONSTANT SACRED NAME BANNER + USER IMAGE UPLOAD & PAN/ZOOM ADJUSTER
+    ========================================================================= */
+    let imgAdjustActive = false;
+    let imgDragState = { dragging: false, startX: 0, startY: 0, origX: 50, origY: 25 };
+
+    function renderSacredBanner() {
+      const slot = document.getElementById('sacred-banner-slot');
+      const restoreBtn = document.getElementById('btn-restore-name');
+      const adjustBtn = document.getElementById('btn-adjust-img');
+      const adjustPanel = document.getElementById('img-adjust-panel');
+      const med = document.getElementById('header-medallion');
+
+      if (state.customBannerImg) {
+        const px = typeof state.customImgPosX === 'number' ? state.customImgPosX : 50;
+        const py = typeof state.customImgPosY === 'number' ? state.customImgPosY : 25;
+        const zm = (typeof state.customImgZoom === 'number' ? state.customImgZoom : 100) / 100;
+
+        slot.innerHTML = `
+          <div id="custom-banner-wrap" class="custom-banner-wrap ${imgAdjustActive ? 'adjusting' : ''}">
+            <img id="custom-banner-img" src="${state.customBannerImg}" class="custom-banner-img" alt="Sacred Banner"
+              style="object-position:${px}% ${py}%; transform:scale(${zm}); transform-origin:${px}% ${py}%;" />
+            ${imgAdjustActive ? `<div class="adjust-drag-hint">${t('dragHint')}</div>` : ''}
+          </div>`;
+
+        restoreBtn.classList.remove('hidden');
+        adjustBtn.classList.remove('hidden');
+        adjustBtn.classList.toggle('active', imgAdjustActive);
+        adjustPanel.classList.toggle('hidden', !imgAdjustActive);
+        med.innerHTML = `<img src="${state.customBannerImg}" alt="Icon" style="object-position:${px}% ${py}%;" />`;
+
+        syncImgAdjustSliders();
+        if (imgAdjustActive) bindBannerDragEvents();
+      } else {
+        imgAdjustActive = false;
+        slot.innerHTML = `
+          <div class="sacred-stage">
+            <div class="sacred-aura"></div>
+            <div class="sacred-frame">
+              <span class="corner-orn corner-tl">✦</span>
+              <span class="corner-orn corner-tr">✦</span>
+              <span class="corner-orn corner-bl">✦</span>
+              <span class="corner-orn corner-br">✦</span>
+              <div class="sacred-shri-hari">॥ श्रीहरिः ॥</div>
+              <div class="sacred-constant-name">श्रीराधाकृष्ण: शरणम्</div>
+              <div class="sacred-divider">🪷</div>
+            </div>
+          </div>`;
+        restoreBtn.classList.add('hidden');
+        adjustBtn.classList.add('hidden');
+        adjustPanel.classList.add('hidden');
+        med.innerHTML = 'ॐ';
+      }
+    }
+
+    function syncImgAdjustSliders() {
+      const px = Math.round(typeof state.customImgPosX === 'number' ? state.customImgPosX : 50);
+      const py = Math.round(typeof state.customImgPosY === 'number' ? state.customImgPosY : 25);
+      const zm = Math.round(typeof state.customImgZoom === 'number' ? state.customImgZoom : 100);
+      document.getElementById('adj-pos-x').value = px;
+      document.getElementById('adj-pos-y').value = py;
+      document.getElementById('adj-zoom').value = zm;
+      document.getElementById('adj-val-x').textContent = px + '%';
+      document.getElementById('adj-val-y').textContent = py + '%';
+      document.getElementById('adj-val-z').textContent = zm + '%';
+    }
+
+    function applyBannerTransformLive() {
+      const img = document.getElementById('custom-banner-img');
+      if (!img) return;
+      const px = state.customImgPosX;
+      const py = state.customImgPosY;
+      const zm = state.customImgZoom / 100;
+      img.style.objectPosition = `${px}% ${py}%`;
+      img.style.transformOrigin = `${px}% ${py}%`;
+      img.style.transform = `scale(${zm})`;
+      syncImgAdjustSliders();
+    }
+
+    function updateImgAdjustFromSliders() {
+      state.customImgPosX = Number(document.getElementById('adj-pos-x').value);
+      state.customImgPosY = Number(document.getElementById('adj-pos-y').value);
+      state.customImgZoom = Number(document.getElementById('adj-zoom').value);
+      applyBannerTransformLive();
+      saveState();
+    }
+
+    function resetImgAdjust() {
+      state.customImgPosX = 50;
+      state.customImgPosY = 25;
+      state.customImgZoom = 100;
+      applyBannerTransformLive();
+      saveState();
+    }
+
+    function toggleImgAdjustMode(forceState) {
+      if (!state.customBannerImg) return;
+      imgAdjustActive = typeof forceState === 'boolean' ? forceState : !imgAdjustActive;
+      renderSacredBanner();
+      if (!imgAdjustActive) saveState();
+    }
+
+    function bindBannerDragEvents() {
+      const wrap = document.getElementById('custom-banner-wrap');
+      if (!wrap) return;
+      wrap.onpointerdown = (e) => {
+        if (!imgAdjustActive) return;
+        e.preventDefault();
+        wrap.setPointerCapture(e.pointerId);
+        imgDragState = {
+          dragging: true,
+          startX: e.clientX,
+          startY: e.clientY,
+          origX: state.customImgPosX,
+          origY: state.customImgPosY
+        };
+      };
+      wrap.onpointermove = (e) => {
+        if (!imgDragState.dragging) return;
+        e.preventDefault();
+        const rect = wrap.getBoundingClientRect();
+        const dxPct = ((e.clientX - imgDragState.startX) / Math.max(1, rect.width)) * 100;
+        const dyPct = ((e.clientY - imgDragState.startY) / Math.max(1, rect.height)) * 100;
+        state.customImgPosX = Math.max(0, Math.min(100, imgDragState.origX - dxPct));
+        state.customImgPosY = Math.max(0, Math.min(100, imgDragState.origY - dyPct));
+        applyBannerTransformLive();
+      };
+      wrap.onpointerup = () => {
+        if (imgDragState.dragging) {
+          imgDragState.dragging = false;
+          saveState();
+        }
+      };
+      wrap.onpointercancel = () => { imgDragState.dragging = false; };
+    }
+
+    function triggerPhotoUpload() {
+      document.getElementById('photo-upload-input').click();
+    }
+
+    function handleCustomPhotoUpload(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 840;
+          const scale = Math.min(1, maxW / img.width);
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          state.customBannerImg = c.toDataURL('image/jpeg', 0.85);
+          state.customImgPosX = 50;
+          state.customImgPosY = 25;
+          state.customImgZoom = 100;
+          imgAdjustActive = true; // Auto-open Adjust mode so user can immediately frame the face
+          saveState();
+          renderSacredBanner();
+          generatePwaIconAndManifest();
+          showToast(t('photoSavedMsg'));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      ev.target.value = '';
+    }
+
+    function restoreDefaultBanner() {
+      state.customBannerImg = null;
+      imgAdjustActive = false;
+      saveState();
+      renderSacredBanner();
+      generatePwaIconAndManifest();
+      showToast(t('defaultRestoredMsg'));
+    }
+
+    /* =========================================================================
+       6. LANGUAGE SWITCHER (HINDI / ENGLISH [TIMES NEW ROMAN] / SANSKRIT)
+    ========================================================================= */
+    function setLanguage(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      saveState();
+
+      ['hi', 'en', 'sa'].forEach(l => {
+        document.getElementById('lang-' + l).classList.toggle('active', l === lang);
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (key) el.textContent = t(key);
+      });
+
+      document.getElementById('lekhan-custom-input').placeholder = getMantra().text;
+      document.getElementById('pr-note-input').placeholder = lang === 'en' ? 'Brief note of lapse...' : (lang === 'sa' ? 'प्रमादस्य संक्षिप्तं विवरणम्...' : 'हुई भूल का संक्षिप्त विवरण...');
+      document.getElementById('prof-name').placeholder = lang === 'en' ? 'Sadhak Name' : (lang === 'sa' ? 'साधकस्य नाम' : 'साधक का नाम');
+      document.getElementById('prof-id').placeholder = lang === 'en' ? 'Membership Number' : (lang === 'sa' ? 'सदस्य-सङ्ख्या' : 'सदस्य-संख्या');
+      document.getElementById('prof-sankalp').placeholder = lang === 'en' ? 'Daily Resolve / Address' : (lang === 'sa' ? 'सङ्कल्पः / निवासः' : 'संकल्प / पता');
+
+      updateWakeUI(!!wakeLockSentinel);
+      renderMantraPills();
+      renderCounterUI();
+      renderDainandiniDaily();
+      renderRulesReference();
+      renderPrayashchitLogs();
+      renderMonthlySummary();
+      renderStyleModal();
+    }
+
+    /* =========================================================================
+       7. TAB NAVIGATION & 6 COUNTER STYLES
+    ========================================================================= */
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      ['jaap', 'bubble', 'lekhan', 'dainandini', 'sound'].forEach(id => {
+        document.getElementById('page-' + id).classList.toggle('hidden', id !== tab);
+        document.getElementById('nav-' + id).classList.toggle('active', id === tab);
+      });
+      if (tab === 'bubble') resizeBubbleCanvas();
+      if (tab === 'lekhan') {
+        renderStudioLedger();
+        resizeDrawCanvas();
+      }
+      if (tab === 'dainandini') {
+        renderDainandiniDaily();
+        renderMonthlySummary();
+      }
+    }
+
+    function renderMantraPills() {
+      const box = document.getElementById('jaap-mantra-pills');
+      box.innerHTML = MANTRAS.map(m => `
+        <button class="btn-outline ${m.id === state.activeMantra ? 'active' : ''}" style="white-space:nowrap;flex-shrink:0;padding:6px 13px;" onclick="selectMantra('${m.id}')">
+          ${m.short[state.lang]}
+        </button>
+      `).join('');
+    }
+
+    function selectMantra(id) {
+      state.activeMantra = id;
+      saveState();
+      renderMantraPills();
+      renderCounterUI();
+      document.getElementById('draw-watermark').textContent = getMantra().bubbleWord;
+      document.getElementById('lekhan-custom-input').placeholder = getMantra().text;
+    }
+
+    function buildBeadCircles() {
+      // Tulsi Mala (27 visual beads representing 108 cycle with golden silk knots)
+      const tg = document.getElementById('tulsi-beads-group');
+      let tHtml = '';
+      const count = 27;
+      for (let i = 0; i < count; i++) {
+        const ang = (i * 360 / count - 90) * Math.PI / 180;
+        const x = 150 + 124 * Math.cos(ang);
+        const y = 154 + 124 * Math.sin(ang);
+        const knotAng = ((i + 0.5) * 360 / count - 90) * Math.PI / 180;
+        const kx = 150 + 124 * Math.cos(knotAng);
+        const ky = 154 + 124 * Math.sin(knotAng);
+        tHtml += `<circle cx="${kx.toFixed(1)}" cy="${ky.toFixed(1)}" r="2.2" fill="#E5B96B" opacity="0.7" />`;
+        tHtml += `<circle id="tbead-${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9.2" fill="url(#tulsiBeadGrad)" stroke="rgba(247,219,160,0.35)" stroke-width="1" />`;
+      }
+      tg.innerHTML = tHtml;
+
+      // Rudraksha Mala
+      const rg = document.getElementById('rudraksha-beads-g');
+      let rHtml = '';
+      for (let i = 0; i < count; i++) {
+        const ang = (i * 360 / count - 90) * Math.PI / 180;
+        const x = 150 + 122 * Math.cos(ang);
+        const y = 154 + 122 * Math.sin(ang);
+        rHtml += `<circle id="rbead-${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8.8" fill="url(#rudraGrad)" stroke="rgba(229,185,107,0.3)" stroke-width="1.2" stroke-dasharray="2 1.5" />`;
+      }
+      rg.innerHTML = rHtml;
+    }
+
+    const STYLE_META = [
+      { id: 'tulsi', icon: '📿', key: 'styleTulsi' },
+      { id: 'chakra', icon: '☸️', key: 'styleChakra' },
+      { id: 'tally', icon: '🔢', key: 'styleTally' },
+      { id: 'rudraksha', icon: '🟤', key: 'styleRudraksha' },
+      { id: 'lekhan', icon: '📜', key: 'styleLekhan' },
+      { id: 'dhyan', icon: '🕉️', key: 'styleDhyan' }
+    ];
+
+    function renderStyleModal() {
+      const grid = document.getElementById('style-modal-grid');
+      grid.innerHTML = STYLE_META.map(s => `
+        <button class="style-card ${state.counterStyle === s.id ? 'active' : ''}" onclick="setCounterStyle('${s.id}')">
+          <span style="font-size:24px;">${s.icon}</span>
+          <span style="font-size:12.5px;font-weight:700;color:var(--gold-bright);">${t(s.key)}</span>
+        </button>
+      `).join('');
+    }
+
+    function openStyleModal() {
+      renderStyleModal();
+      document.getElementById('style-modal').classList.remove('hidden');
+    }
+    function closeStyleModal() {
+      document.getElementById('style-modal').classList.add('hidden');
+    }
+    function setCounterStyle(id) {
+      state.counterStyle = id;
+      saveState();
+      closeStyleModal();
+      renderCounterUI();
+    }
+
+    function renderCounterUI() {
+      const m = getMantra();
+      const c = state.counts[m.id];
+
+      document.getElementById('header-streak').textContent = `${t('streakPrefix')} ${state.streak} ${t('days')}`;
+      document.getElementById('active-mantra-text').textContent = m.text;
+      document.getElementById('active-mantra-sub').textContent = m.sub[state.lang];
+
+      const meta = STYLE_META.find(s => s.id === state.counterStyle) || STYLE_META[0];
+      document.getElementById('active-style-badge').textContent = t(meta.key);
+
+      STYLE_META.forEach(s => {
+        document.getElementById('cview-' + s.id).classList.toggle('hidden', s.id !== state.counterStyle);
+      });
+
+      // Tulsi Mala
+      document.getElementById('tulsi-count-num').textContent = c.bead;
+      document.getElementById('tulsi-tap-hint').textContent = t('tapHint');
+      const deg = (c.bead % 27) * (360 / 27);
+      document.getElementById('tulsi-beads-group').style.transform = `rotate(${deg}deg)`;
+      const litIdx = c.bead % 27;
+      for (let i = 0; i < 27; i++) {
+        const b = document.getElementById('tbead-' + i);
+        if (b) b.setAttribute('fill', i === litIdx ? 'url(#tulsiLitGrad)' : 'url(#tulsiBeadGrad)');
+      }
+
+      // Divya Chakra
+      document.getElementById('chakra-num').textContent = c.bead;
+      const ringTxt = Array(10).fill(m.bubbleWord + ' • ').join('');
+      document.getElementById('chakra-outer-txt').textContent = ringTxt;
+      document.getElementById('chakra-inner-txt').textContent = ringTxt;
+      document.getElementById('chakra-outer-g').style.transform = `rotate(${c.bead * 6}deg)`;
+      document.getElementById('chakra-inner-g').style.transform = `rotate(${-c.bead * 9}deg)`;
+      const arcOff = 427.25 * (1 - c.bead / 108);
+      document.getElementById('chakra-arc').style.strokeDashoffset = arcOff.toFixed(1);
+
+      // Digital Tally
+      document.getElementById('tally-mala').textContent = c.malasToday;
+      document.getElementById('tally-lcd-val').textContent = String(c.today).padStart(5, '0');
+
+      // Rudraksha
+      document.getElementById('rudra-num').textContent = c.bead;
+      document.getElementById('rudraksha-beads-g').style.transform = `rotate(${deg}deg)`;
+
+      // Quick Lekhan
+      document.getElementById('quick-lekhan-badge').textContent = `${c.bead} / 108`;
+      const qList = document.getElementById('quick-lekhan-list');
+      const recent = state.lekhanEntries.slice(-24);
+      qList.innerHTML = recent.length
+        ? recent.map((e, idx) => `<div style="border-bottom:1px dashed rgba(176,128,48,0.28);padding:2px 0;">${state.lekhanEntries.length - recent.length + idx + 1}. ${e.text}</div>`).join('')
+        : `<div style="opacity:0.55;text-align:center;margin-top:60px;">${t('tapHint')}</div>`;
+      qList.scrollTop = qList.scrollHeight;
+
+      // Shant Dhyan
+      document.getElementById('dhyan-num').textContent = `${c.bead} / 108`;
+      document.getElementById('dhyan-arc').style.strokeDashoffset = (590.6 * (1 - c.bead / 108)).toFixed(1);
+
+      // Summary & Sankalp Bar
+      const totalTodayAll = Object.values(state.counts).reduce((a, b) => a + b.today, 0);
+      document.getElementById('today-summary-text').textContent = `${t('todayLbl')}: ${c.malasToday} ${t('malaLbl')} • ${c.today} ${t('jaapLbl')}`;
+      document.getElementById('lifetime-summary-text').textContent = `${t('lifetimeLbl')}: ${c.lifetime.toLocaleString()} • ${t('goalLbl')}: ${totalTodayAll}/${state.dailyGoal}`;
+      const pct = Math.min(100, (totalTodayAll / Math.max(1, state.dailyGoal)) * 100);
+      document.getElementById('sankalp-fill').style.width = pct.toFixed(1) + '%';
+
+      // Bubble HUD sync
+      document.getElementById('bubble-mala-hud').textContent = `🪷 ${c.bead} / 108`;
+      document.getElementById('bubble-session-hud').textContent = `✨ ${c.today}`;
+    }
+
+    function incrementJaap(sourceX = null, sourceY = null, recordLekhan = false) {
+      const m = getMantra();
+      const c = state.counts[m.id];
+      c.bead += 1;
+      c.today += 1;
+      c.lifetime += 1;
+
+      if (recordLekhan || state.counterStyle === 'lekhan') {
+        state.lekhanEntries.push({ text: m.text, ts: Date.now() });
+        if (state.lekhanEntries.length > 500) state.lekhanEntries.shift();
+      }
+
+      let completed = false;
+      if (c.bead >= 108) {
+        c.bead = 0;
+        c.malasToday += 1;
+        c.malasLife += 1;
+        completed = true;
+      }
+
+      saveState();
+      renderCounterUI();
+
+      if (state.prefs.soundClick) playWoodBeadClick(completed);
+      if (state.prefs.haptic && navigator.vibrate) {
+        navigator.vibrate(completed ? [60, 70, 90] : 16);
+      }
+
+      const zone = document.getElementById('counter-zone');
+      if (completed) {
+        zone.classList.add('mala-celebrate');
+        setTimeout(() => zone.classList.remove('mala-celebrate'), 1400);
+        showToast(t('malaCompleteMsg'));
+      }
+
+      if (sourceX !== null && sourceY !== null) {
+        const r = document.createElement('div');
+        r.className = 'tap-ripple';
+        r.style.left = sourceX + 'px';
+        r.style.top = sourceY + 'px';
+        zone.appendChild(r);
+        setTimeout(() => r.remove(), 600);
+
+        const fw = document.createElement('div');
+        fw.className = 'float-word';
+        fw.textContent = m.bubbleWord;
+        fw.style.left = sourceX + 'px';
+        fw.style.top = (sourceY - 12) + 'px';
+        zone.appendChild(fw);
+        setTimeout(() => fw.remove(), 900);
+      }
+    }
+
+    function undoJaap() {
+      const c = state.counts[state.activeMantra];
+      if (c.today > 0) {
+        c.today -= 1;
+        c.lifetime = Math.max(0, c.lifetime - 1);
+        c.bead = c.bead > 0 ? c.bead - 1 : 107;
+        saveState();
+        renderCounterUI();
+      }
+    }
+
+    function resetCurrentBead() {
+      state.counts[state.activeMantra].bead = 0;
+      saveState();
+      renderCounterUI();
+    }
+
+    document.getElementById('counter-zone').addEventListener('click', (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      incrementJaap(e.clientX - rect.left, e.clientY - rect.top);
+    });
+
+    /* =========================================================================
+       8. TAB 2: NAAM BUBBLE SADHANA GAME (CANVAS)
+    ========================================================================= */
+    const bCanvas = document.getElementById('bubble-canvas');
+    const bCtx = bCanvas.getContext('2d');
+    let bubbles = [];
+    let petals = [];
+    let bubbleRunning = true;
+    let bubbleSpeedMode = 'slow';
+    let lastBubbleSpawn = 0;
+
+    function resizeBubbleCanvas() {
+      const rect = bCanvas.parentElement.getBoundingClientRect();
+      if (!rect.width) return;
+      bCanvas.width = rect.width * devicePixelRatio;
+      bCanvas.height = rect.height * devicePixelRatio;
+      bCtx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    }
+
+    function setBubbleSpeed(mode) {
+      bubbleSpeedMode = mode;
+      document.getElementById('spd-slow').classList.toggle('active', mode === 'slow');
+      document.getElementById('spd-medium').classList.toggle('active', mode === 'medium');
+    }
+
+    function toggleBubbleGame() {
+      bubbleRunning = !bubbleRunning;
+      document.getElementById('btn-bubble-toggle').textContent = bubbleRunning ? '⏸' : '▶';
+    }
+
+    function spawnBubble(w, h) {
+      const r = 44 + Math.random() * 12;
+      const m = getMantra();
+      const palettes = [
+        ['rgba(247,219,160,0.34)', 'rgba(217,107,39,0.22)', '#FFE6A8'],
+        ['rgba(229,185,107,0.30)', 'rgba(130,38,38,0.28)', '#F7DBA0'],
+        ['rgba(255,190,150,0.28)', 'rgba(217,107,39,0.26)', '#FFF0D0']
+      ];
+      const pal = palettes[Math.floor(Math.random() * palettes.length)];
+      bubbles.push({
+        x: r + Math.random() * Math.max(40, w - r * 2),
+        y: h + r + 10,
+        r,
+        vy: (bubbleSpeedMode === 'slow' ? 0.55 : 1.05) + Math.random() * 0.35,
+        phase: Math.random() * Math.PI * 2,
+        pal,
+        lines: m.bubbleLines || [m.bubbleWord]
+      });
+    }
+
+    function bubbleLoop(ts) {
+      requestAnimationFrame(bubbleLoop);
+      if (state.activeTab !== 'bubble' || !bubbleRunning) return;
+      const w = bCanvas.width / devicePixelRatio;
+      const h = bCanvas.height / devicePixelRatio;
+      if (!w || !h) return;
+
+      bCtx.clearRect(0, 0, w, h);
+
+      const interval = bubbleSpeedMode === 'slow' ? 1450 : 950;
+      if (ts - lastBubbleSpawn > interval && bubbles.length < 9) {
+        spawnBubble(w, h);
+        lastBubbleSpawn = ts;
+      }
+
+      for (let i = bubbles.length - 1; i >= 0; i--) {
+        const b = bubbles[i];
+        b.y -= b.vy;
+        b.x += Math.sin(ts * 0.0012 + b.phase) * 0.45;
+        if (b.y < -b.r - 20) { bubbles.splice(i, 1); continue; }
+
+        const g = bCtx.createRadialGradient(b.x - b.r * 0.3, b.y - b.r * 0.3, 4, b.x, b.y, b.r);
+        g.addColorStop(0, b.pal[0]);
+        g.addColorStop(1, b.pal[1]);
+        bCtx.fillStyle = g;
+        bCtx.beginPath();
+        bCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        bCtx.fill();
+        bCtx.strokeStyle = 'rgba(247, 219, 160, 0.58)';
+        bCtx.lineWidth = 1.4;
+        bCtx.stroke();
+
+        bCtx.fillStyle = b.pal[2];
+        bCtx.font = 'bold 11.5px "Nirmala UI", serif';
+        bCtx.textAlign = 'center';
+        bCtx.textBaseline = 'middle';
+        if (b.lines.length >= 2) {
+          bCtx.fillText(b.lines[0], b.x, b.y - 7);
+          bCtx.fillText(b.lines[1], b.x, b.y + 8);
+        } else {
+          bCtx.fillText(b.lines[0], b.x, b.y);
+        }
+      }
+
+      // Golden petal bursts
+      for (let i = petals.length - 1; i >= 0; i--) {
+        const p = petals[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= 0.022;
+        if (p.alpha <= 0) { petals.splice(i, 1); continue; }
+        bCtx.globalAlpha = p.alpha;
+        bCtx.fillStyle = '#F7DBA0';
+        bCtx.beginPath();
+        bCtx.ellipse(p.x, p.y, 5, 2.5, p.rot, 0, Math.PI * 2);
+        bCtx.fill();
+        bCtx.globalAlpha = 1;
+      }
+    }
+
+    bCanvas.addEventListener('pointerdown', (e) => {
+      const rect = bCanvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      for (let i = bubbles.length - 1; i >= 0; i--) {
+        const b = bubbles[i];
+        if (Math.hypot(x - b.x, y - b.y) <= b.r + 12) {
+          bubbles.splice(i, 1);
+          for (let k = 0; k < 10; k++) {
+            const ang = (Math.PI * 2 * k) / 10;
+            petals.push({ x: b.x, y: b.y, vx: Math.cos(ang) * 1.8, vy: Math.sin(ang) * 1.8, alpha: 1, rot: ang });
+          }
+          incrementJaap();
+          break;
+        }
+      }
+    });
+
+    /* =========================================================================
+       9. TAB 3: NAAM LEKHAN STUDIO (LEDGER + FREEHAND CANVAS)
+    ========================================================================= */
+    let currentInk = '#B91C1C';
+    const dCanvas = document.getElementById('lekhan-canvas');
+    const dCtx = dCanvas.getContext('2d');
+    let drawing = false;
+
+    function switchLekhanSub(sub) {
+      document.getElementById('lsub-ledger').classList.toggle('active', sub === 'ledger');
+      document.getElementById('lsub-pad').classList.toggle('active', sub === 'pad');
+      document.getElementById('lekhan-ledger-view').classList.toggle('hidden', sub !== 'ledger');
+      document.getElementById('lekhan-pad-view').classList.toggle('hidden', sub !== 'pad');
+      if (sub === 'pad') resizeDrawCanvas();
+    }
+
+    function setInkColor(hex, btn) {
+      currentInk = hex;
+      document.querySelectorAll('.ink-dot').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderStudioLedger();
+    }
+
+    function renderStudioLedger() {
+      const box = document.getElementById('studio-notebook-lines');
+      const items = state.lekhanEntries.slice(-80);
+      box.innerHTML = items.length
+        ? items.map((e, i) => `<div style="color:${currentInk};font-weight:700;font-size:13.5px;">${state.lekhanEntries.length - items.length + i + 1}. ${e.text}</div>`).join('')
+        : `<div style="color:#8B5A2B;opacity:0.65;text-align:center;margin-top:80px;">${getMantra().text}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function inscribeNameFromStudio() {
+      const inp = document.getElementById('lekhan-custom-input');
+      const val = inp.value.trim() || getMantra().text;
+      state.lekhanEntries.push({ text: val, ts: Date.now() });
+      inp.value = '';
+      incrementJaap(null, null, false);
+      renderStudioLedger();
+    }
+
+    function exportLekhanText() {
+      const content = '॥ श्रीराधाकृष्ण: शरणम् ॥\n\n' + state.lekhanEntries.map((e, i) => `${i + 1}. ${e.text}`).join('\n');
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Naam_Lekhan_${todayStr()}.txt`;
+      a.click();
+    }
+
+    function resizeDrawCanvas() {
+      const rect = dCanvas.parentElement.getBoundingClientRect();
+      if (!rect.width) return;
+      dCanvas.width = rect.width * devicePixelRatio;
+      dCanvas.height = rect.height * devicePixelRatio;
+      dCtx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+      dCtx.lineCap = 'round';
+      dCtx.lineJoin = 'round';
+      document.getElementById('draw-watermark').textContent = getMantra().bubbleWord;
+    }
+
+    function getDrawPos(e) {
+      const rect = dCanvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    dCanvas.addEventListener('pointerdown', (e) => {
+      drawing = true;
+      dCanvas.setPointerCapture(e.pointerId);
+      const p = getDrawPos(e);
+      dCtx.beginPath();
+      dCtx.moveTo(p.x, p.y);
+      dCtx.strokeStyle = currentInk;
+      dCtx.lineWidth = Number(document.getElementById('brush-size-slider').value);
+    });
+    dCanvas.addEventListener('pointermove', (e) => {
+      if (!drawing) return;
+      const p = getDrawPos(e);
+      dCtx.lineTo(p.x, p.y);
+      dCtx.stroke();
+    });
+    dCanvas.addEventListener('pointerup', () => { drawing = false; });
+
+    function clearDrawPad() {
+      dCtx.clearRect(0, 0, dCanvas.width, dCanvas.height);
+    }
+
+    function offerHandwrittenJaap() {
+      clearDrawPad();
+      incrementJaap(null, null, true);
+      renderStudioLedger();
+      showToast('🪷 +1 ' + t('jaapLbl'));
+    }
+
+    /* =========================================================================
+       10. TAB 4: DIGITAL SADHAK DAINANDINI
+    ========================================================================= */
+    function switchDainSub(sub) {
+      ['daily', 'rules', 'prayashchit', 'monthly'].forEach(s => {
+        document.getElementById('dsub-' + s).classList.toggle('active', s === sub);
+        document.getElementById('dain-' + s + '-view').classList.toggle('hidden', s !== sub);
+      });
+      if (sub === 'monthly') renderMonthlySummary();
+    }
+
+    function getSelectedDainDate() {
+      const inp = document.getElementById('dain-date-picker');
+      if (!inp.value) inp.value = todayStr();
+      return inp.value;
+    }
+
+    function cycleRuleStatus(ruleId) {
+      const date = getSelectedDainDate();
+      if (!state.dainLogs[date]) state.dainLogs[date] = {};
+      const order = ['', 'full', 'part', 'miss'];
+      const cur = state.dainLogs[date][ruleId] || '';
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      if (next) state.dainLogs[date][ruleId] = next;
+      else delete state.dainLogs[date][ruleId];
+      saveState();
+      renderDainandiniDaily();
+    }
+
+    function renderDainandiniDaily() {
+      const date = getSelectedDainDate();
+      const dayLog = state.dainLogs[date] || {};
+      const sym = { '': '—', full: '✓', part: '०', miss: '×' };
+      const cls = { '': '', full: 'st-full', part: 'st-part', miss: 'st-miss' };
+
+      const renderList = (rules, targetId) => {
+        document.getElementById(targetId).innerHTML = rules.map((r, i) => {
+          const st = dayLog[r.id] || '';
+          return `
+            <div class="rule-card">
+              <div style="min-width:0;">
+                <div style="font-size:12.5px;font-weight:700;color:var(--gold-bright);">${i + 1}. ${r[state.lang]}</div>
+                <div style="font-size:11px;color:var(--text-muted);">${r.desc[state.lang]}</div>
+              </div>
+              <button class="status-pill ${cls[st]}" onclick="cycleRuleStatus('${r.id}')">${sym[st]}</button>
+            </div>`;
+        }).join('');
+      };
+
+      renderList(GRAHAN_RULES, 'dain-grahan-list');
+      renderList(TYAG_RULES, 'dain-tyag-list');
+
+      let full = 0, part = 0, miss = 0;
+      Object.values(dayLog).forEach(v => { if (v === 'full') full++; else if (v === 'part') part++; else if (v === 'miss') miss++; });
+      document.getElementById('dain-day-score').textContent = `✓ ${full} • ० ${part} • × ${miss}`;
+    }
+
+    function renderRulesReference() {
+      const mk = (rules) => rules.map((r, i) => `<div><b style="color:var(--gold-bright);">(${i + 1}) ${r[state.lang]}—</b> <span style="color:var(--text-muted);">${r.desc[state.lang]}</span></div>`).join('');
+      document.getElementById('ref-grahan-list').innerHTML = mk(GRAHAN_RULES);
+      document.getElementById('ref-tyag-list').innerHTML = mk(TYAG_RULES);
+    }
+
+    function addPrayashchitLog() {
+      const note = document.getElementById('pr-note-input').value.trim();
+      const type = document.getElementById('pr-type-select').value;
+      if (!note) return;
+      state.prayashchitLogs.unshift({ id: Date.now(), date: todayStr(), note, type, done: false });
+      document.getElementById('pr-note-input').value = '';
+      saveState();
+      renderPrayashchitLogs();
+    }
+
+    function togglePrayashchitDone(id) {
+      const item = state.prayashchitLogs.find(x => x.id === id);
+      if (item) { item.done = !item.done; saveState(); renderPrayashchitLogs(); }
+    }
+
+    function renderPrayashchitLogs() {
+      const box = document.getElementById('prayashchit-log-list');
+      const map = { jap1000: t('prOptJap'), upvas: t('prOptFast'), mala16: t('prOptMala') };
+      box.innerHTML = state.prayashchitLogs.map(item => `
+        <div class="rule-card">
+          <div style="min-width:0;">
+            <div style="font-size:12px;font-weight:700;${item.done ? 'text-decoration:line-through;opacity:0.6;' : ''}">${item.note}</div>
+            <div style="font-size:10.5px;color:var(--text-muted);">${item.date} • ${map[item.type] || item.type}</div>
+          </div>
+          <button class="status-pill ${item.done ? 'st-full' : ''}" onclick="togglePrayashchitDone(${item.id})">${item.done ? '✓' : '○'}</button>
+        </div>
+      `).join('');
+    }
+
+    function renderMonthlySummary() {
+      const ym = todayStr().slice(0, 7);
+      let full = 0, part = 0, miss = 0;
+      Object.entries(state.dainLogs).forEach(([dt, log]) => {
+        if (dt.startsWith(ym)) {
+          Object.values(log).forEach(v => { if (v === 'full') full++; else if (v === 'part') part++; else if (v === 'miss') miss++; });
+        }
+      });
+      document.getElementById('monthly-stats-box').innerHTML = `
+        <div class="rule-card" style="flex-direction:column;gap:2px;"><b style="color:#86EFAC;font-size:18px;">${full}</b><span style="font-size:10.5px;">✓</span></div>
+        <div class="rule-card" style="flex-direction:column;gap:2px;"><b style="color:var(--gold-bright);font-size:18px;">${part}</b><span style="font-size:10.5px;">०</span></div>
+        <div class="rule-card" style="flex-direction:column;gap:2px;"><b style="color:#FCA5A5;font-size:18px;">${miss}</b><span style="font-size:10.5px;">×</span></div>
+      `;
+      document.getElementById('prof-name').value = state.profile.name || '';
+      document.getElementById('prof-id').value = state.profile.memberId || '';
+      document.getElementById('prof-sankalp').value = state.profile.sankalp || '';
+    }
+
+    function saveProfile() {
+      state.profile.name = document.getElementById('prof-name').value;
+      state.profile.memberId = document.getElementById('prof-id').value;
+      state.profile.sankalp = document.getElementById('prof-sankalp').value;
+      saveState();
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Sadhana_Backup_${todayStr()}.json`;
+      a.click();
+    }
+
+    function handleJsonImport(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.counts) {
+            state = { ...defaultState(), ...parsed };
+            saveState();
+            location.reload();
+          }
+        } catch (err) {}
+      };
+      reader.readAsText(file);
+    }
+
+    /* =========================================================================
+       11. TAB 5: 100% OFFLINE WEB AUDIO API MEDITATION MIXER & SETTINGS
+    ========================================================================= */
+    let audioCtx = null;
+    const channels = {
+      bansuri: { on: false, vol: 0.55, node: null, timer: null },
+      rain: { on: false, vol: 0.45, node: null },
+      om: { on: false, vol: 0.50, node: null },
+      river: { on: false, vol: 0.40, node: null }
+    };
+    let sleepTimerId = null;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playWoodBeadClick(isMalaComplete) {
+      try {
+        ensureAudioCtx();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = isMalaComplete ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(isMalaComplete ? 528 : 420, now);
+        osc.frequency.exponentialRampToValueAtTime(isMalaComplete ? 264 : 130, now + (isMalaComplete ? 0.55 : 0.06));
+        gain.gain.setValueAtTime(isMalaComplete ? 0.28 : 0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + (isMalaComplete ? 0.6 : 0.065));
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + (isMalaComplete ? 0.62 : 0.07));
+      } catch (e) {}
+    }
+
+    function createNoiseNode(filterType, freq, q) {
+      const bufSize = audioCtx.sampleRate * 2;
+      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = filterType;
+      filter.frequency.value = freq;
+      filter.Q.value = q;
+      const gain = audioCtx.createGain();
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      src.start();
+      return { src, gain };
+    }
+
+    function startChannel(id) {
+      ensureAudioCtx();
+      const ch = channels[id];
+      if (ch.on) return;
+      ch.on = true;
+
+      if (id === 'rain') {
+        ch.node = createNoiseNode('bandpass', 950, 0.7);
+        ch.node.gain.gain.value = ch.vol * 0.25;
+      } else if (id === 'river') {
+        ch.node = createNoiseNode('lowpass', 420, 1.2);
+        ch.node.gain.gain.value = ch.vol * 0.32;
+      } else if (id === 'om') {
+        const g = audioCtx.createGain();
+        g.gain.value = ch.vol * 0.14;
+        g.connect(audioCtx.destination);
+        const o1 = audioCtx.createOscillator();
+        const o2 = audioCtx.createOscillator();
+        o1.type = 'sine'; o1.frequency.value = 136.1;
+        o2.type = 'triangle'; o2.frequency.value = 204.15;
+        o1.connect(g); o2.connect(g);
+        o1.start(); o2.start();
+        ch.node = { gain: g, stop: () => { try { o1.stop(); o2.stop(); } catch (e) {} } };
+      } else if (id === 'bansuri') {
+        const notes = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3];
+        const playNote = () => {
+          if (!ch.on) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = notes[Math.floor(Math.random() * notes.length)];
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(ch.vol * 0.14, now + 0.55);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 2.4);
+          osc.connect(g); g.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 2.5);
+        };
+        playNote();
+        ch.timer = setInterval(playNote, 2600);
+      }
+      updateAudioUI();
+    }
+
+    function stopChannel(id) {
+      const ch = channels[id];
+      if (!ch.on) return;
+      ch.on = false;
+      if (ch.timer) { clearInterval(ch.timer); ch.timer = null; }
+      if (ch.node) {
+        try {
+          if (ch.node.src) ch.node.src.stop();
+          if (ch.node.stop) ch.node.stop();
+        } catch (e) {}
+        ch.node = null;
+      }
+      updateAudioUI();
+    }
+
+    function toggleChannel(id) {
+      if (channels[id].on) stopChannel(id);
+      else startChannel(id);
+    }
+
+    function setChannelVol(id, val) {
+      const ch = channels[id];
+      ch.vol = Number(val) / 100;
+      if (ch.node && ch.node.gain) {
+        const mult = id === 'om' ? 0.14 : (id === 'rain' ? 0.25 : 0.32);
+        ch.node.gain.gain.value = ch.vol * mult;
+      }
+    }
+
+    function toggleMasterAudio() {
+      const anyOn = Object.values(channels).some(c => c.on);
+      if (anyOn) stopAllAudio();
+      else { startChannel('bansuri'); startChannel('om'); }
+    }
+
+    function stopAllAudio() {
+      Object.keys(channels).forEach(stopChannel);
+    }
+
+    function resetAllAudio() {
+      stopAllAudio();
+      document.getElementById('sleep-timer-select').value = '0';
+      setSleepTimer(0);
+    }
+
+    function setSleepTimer(mins) {
+      if (sleepTimerId) { clearTimeout(sleepTimerId); sleepTimerId = null; }
+      const m = Number(mins);
+      if (m > 0) {
+        sleepTimerId = setTimeout(() => { stopAllAudio(); }, m * 60000);
+        document.getElementById('sleep-timer-status').textContent = `⏳ ${m} min`;
+      } else {
+        document.getElementById('sleep-timer-status').textContent = t('offlineSynthNote');
+      }
+    }
+
+    function updateAudioUI() {
+      const anyOn = Object.values(channels).some(c => c.on);
+      document.getElementById('btn-master-play').textContent = anyOn ? '⏸' : '▶';
+      document.getElementById('waveform-box').classList.toggle('playing', anyOn);
+      Object.keys(channels).forEach(id => {
+        const on = channels[id].on;
+        document.getElementById('sbtn-' + id).textContent = on ? '⏸' : '▶';
+        document.getElementById('scard-' + id).classList.toggle('active', on);
+      });
+    }
+
+    function buildWaveformBars() {
+      const box = document.getElementById('waveform-box');
+      let html = '';
+      for (let i = 0; i < 24; i++) {
+        const h = 30 + Math.round(Math.sin(i * 0.7) * 28 + 32);
+        html += `<div class="wave-bar" style="height:${h}%;--dur:${(0.75 + (i % 5) * 0.16).toFixed(2)}s;--del:${(i * 0.05).toFixed(2)}s;"></div>`;
+      }
+      box.innerHTML = html;
+    }
+
+    /* =========================================================================
+       12. SETTINGS, TOAST, KEYBOARD SHORTCUTS & INITIALIZATION
+    ========================================================================= */
+    function togglePref(key) {
+      state.prefs[key] = !state.prefs[key];
+      saveState();
+      syncSettingsUI();
+    }
+
+    function updateDailyGoal(val) {
+      const n = Math.max(108, Number(val) || 1080);
+      state.dailyGoal = n;
+      saveState();
+      renderCounterUI();
+    }
+
+    function syncSettingsUI() {
+      document.getElementById('sw-wake').classList.toggle('on', !!state.prefs.wakeLock);
+      document.getElementById('sw-haptic').classList.toggle('on', !!state.prefs.haptic);
+      document.getElementById('sw-sound').classList.toggle('on', !!state.prefs.soundClick);
+      document.getElementById('quick-sound-btn').style.opacity = state.prefs.soundClick ? '1' : '0.45';
+      document.getElementById('quick-haptic-btn').style.opacity = state.prefs.haptic ? '1' : '0.45';
+      document.getElementById('goal-input').value = state.dailyGoal;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    // Spacebar chanting support
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && state.activeTab === 'jaap' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        incrementJaap();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (state.activeTab === 'bubble') resizeBubbleCanvas();
+      if (state.activeTab === 'lekhan') resizeDrawCanvas();
+    });
+
+    window.onload = function () {
+      buildBeadCircles();
+      buildWaveformBars();
+      renderSacredBanner();
+      generatePwaIconAndManifest();
+      syncSettingsUI();
+      setLanguage(state.lang || 'hi');
+      switchTab(state.activeTab || 'jaap');
+      if (state.prefs.wakeLock) requestWakeLock(true);
+      requestAnimationFrame(bubbleLoop);
+    };
+  </script>
+</body>
+</html>
