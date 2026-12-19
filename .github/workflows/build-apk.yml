@@ -1,0 +1,48 @@
+name: Build Universal Android APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sync hosted HTML into APK assets
+        run: |
+          mkdir -p android/app/src/main/assets
+          if [ -f "index.html" ]; then
+            cp index.html android/app/src/main/assets/index.html
+          fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build Universal Release APK
+        working-directory: android
+        run: gradle assembleRelease --stacktrace
+
+      - name: Rename APK
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk ShriRadhaKrishna-NaamJaap-Universal.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShriRadhaKrishna-NaamJaap-Universal-APK
+          path: ShriRadhaKrishna-NaamJaap-Universal.apk
