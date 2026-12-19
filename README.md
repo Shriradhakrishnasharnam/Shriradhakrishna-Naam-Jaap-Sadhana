@@ -1,5 +1,5 @@
 # ॥ श्रीराधाकृष्ण: शरणम् ॥ 
-### Naam Jaap Digital Sadhana
+### Shriradhakrishna Naam Jaap Sadhana
 A lightweight, **100% offline-capable, ad-free Progressive Web App (PWA)** for daily *Naam Jaap*, mantra meditation, *Naam Lekhan*, and *Sadhak Dainandini* self-reflection—packaged into a single self-contained HTML file with zero external dependencies.
 
 **Live App:** [https://shriradhakrishnasharnam.github.io/naam-jaap/](https://shriradhakrishnasharnam.github.io/naam-jaap/)
