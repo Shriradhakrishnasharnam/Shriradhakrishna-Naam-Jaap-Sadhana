@@ -67,7 +67,7 @@ Download `index.html` from this repository and open it directly in any modern br
 ---
 
 ## 📄 License
-This project is open-source and licensed under the [MIT License](LICENSE).
+This project is open-source and licensed under the [GNU AGPLv3](LICENSE) (or later).
 
 ---
 <img width="1752" height="2336" alt="1000095755" src="https://github.com/user-attachments/assets/123b3caf-f927-4651-999f-3e0122f91c17" />
